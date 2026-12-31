@@ -203,6 +203,7 @@ export class RiverSystem {
     if (!riverList.length) return null;
 
     const allPositions = [];
+    const allSideOffsets = [];
     const allUvs = [];
     const allColors = [];
     const allIndices = [];
@@ -397,6 +398,11 @@ export class RiverSystem {
 
         // Push 3 vertices per frame: left (u=0), center (u=0.5), right (u=1)
         allPositions.push(lx, leftY, lz, f.x, f.y, f.z, rx, rightY, rz);
+        allSideOffsets.push(
+          -f.px * f.leftW, 0.0, -f.pz * f.leftW,
+          0.0, 0.0, 0.0,
+          f.px * f.rightW, 0.0, f.pz * f.rightW
+        );
         allUvs.push(0.0, f.km, 0.5, f.km, 1.0, f.km);
         allColors.push(
           col.r, col.g, col.b, frameAlpha,
@@ -421,6 +427,7 @@ export class RiverSystem {
 
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.Float32BufferAttribute(allPositions, 3));
+    geom.setAttribute("aSideOffset", new THREE.Float32BufferAttribute(allSideOffsets, 3));
     geom.setAttribute("uv", new THREE.Float32BufferAttribute(allUvs, 2));
     geom.setAttribute("aColor", new THREE.Float32BufferAttribute(allColors, 4));
     geom.setIndex(allIndices);
@@ -1264,6 +1271,7 @@ export class RiverSystem {
       side: THREE.DoubleSide,
       vertexShader: /* glsl */ `
         uniform float uViewBiasMax;
+        attribute vec3 aSideOffset;
         attribute vec4 aColor;
         varying vec2 vUv;
         varying vec4 vColor;
@@ -1274,11 +1282,20 @@ export class RiverSystem {
           vColor = aColor;
           vec4 worldPos = modelMatrix * vec4(position, 1.0);
 
-          // Gentle view-ray lift prevents edges from cutting into canyon slopes
-          // while preserving true occlusion behind mountain ridges
           vec3 toCam = cameraPosition - worldPos.xyz;
           float camDist = length(toCam);
-          float viewBias = clamp(camDist * 0.0022, 12.0, uViewBiasMax);
+
+          // Smoothly widen ALL rivers when zoomed out to overview so main river and tributaries stay bold & readable,
+          // while keeping exact crisp valley width up close (< 30 km)
+          float ovExpand =
+            smoothstep(28000.0, 220000.0, camDist) * 2.25 +
+            smoothstep(220000.0, 620000.0, camDist) * 1.15;
+          worldPos.xz += aSideOffset.xz * ovExpand;
+
+          // Gentle view-ray lift prevents edges from cutting into canyon slopes
+          // while preserving true occlusion behind mountain ridges
+          float dynMaxBias = mix(uViewBiasMax, 280.0, smoothstep(80000.0, 340000.0, camDist));
+          float viewBias = clamp(camDist * 0.0028, 18.0, dynMaxBias);
           worldPos.xyz += (toCam / max(camDist, 1.0)) * viewBias;
 
           vec4 mvPos = viewMatrix * worldPos;
@@ -1296,33 +1313,64 @@ export class RiverSystem {
           // Cross-section coordinate d in [0, 1] from center (0) to feathered edge (1)
           float d = abs(vUv.x - 0.5) * 2.0;
 
-          // Keep river crisp and narrow up close, gently fuller & richer from 140 km overview
-          float distBoost = clamp((vDist - 15000.0) / 85000.0, 0.0, 1.0);
-          float coreWidth = mix(0.24, 0.56, distBoost);
-
-          float core = 1.0 - smoothstep(coreWidth * 0.35, coreWidth, d);
-          float softGlow = exp(-d * d * mix(5.8, 3.0, distBoost));
-
-          // Gentle animated downstream current shimmer
+          // Keep river crisp up close, bold and high-contrast from overview
+          float distBoost = clamp((vDist - 18000.0) / 110000.0, 0.0, 1.0);
           float flowWave = 0.5 + 0.5 * sin(vUv.y * 2.2 - uTime * 2.6);
-          float shimmer = 0.92 + 0.12 * flowWave;
+          float shimmer = 0.94 + 0.09 * flowWave;
 
           vec3 baseCol = vColor.rgb;
-          // Refined tinted luminous core with subtle dark-slate bank casing on silver-white main river
-          // so it stays unmistakably readable over bright pale desert sand and snow ridges
           float isSilver = step(0.82, min(baseCol.r, min(baseCol.g, baseCol.b)));
-          vec3 coreCol = mix(baseCol, vec3(0.97, 0.99, 1.0), mix(0.35, 0.48, distBoost));
-          vec3 col = mix(baseCol * 0.94, coreCol, core) * shimmer;
-          float bankRim = isSilver * smoothstep(coreWidth * 0.84, coreWidth * 1.18, d) * (1.0 - smoothstep(0.76, 0.96, d));
-          col = mix(col, vec3(0.11, 0.20, 0.34), bankRim * mix(0.08, 0.56, distBoost));
 
-          // Softer outer glow alpha that feathers smoothly to zero
+          if (isSilver > 0.5) {
+            // Silver-white Indus core with a genuinely THIN dark-blue edge + soft outer shadow:
+            //  - Up close: sleek luminous silver-white stream framed by a delicate thin dark-blue edge (fades out by d=0.62)
+            //  - On overview: bold silver-white ribbon with crisp thin dark-blue outline so it pops over snow and sand
+            float coreEdge = mix(0.36, 0.48, distBoost);
+            float rimOuter = mix(0.50, 0.74, distBoost);
+            float shadOuter = mix(0.64, 0.96, distBoost);
+
+            float core = 1.0 - smoothstep(coreEdge * 0.72, coreEdge, d);
+            float blueRim =
+              smoothstep(coreEdge * 0.80, coreEdge * 1.04, d) *
+              (1.0 - smoothstep(rimOuter * 0.88, rimOuter, d));
+            float outerShadow =
+              smoothstep(coreEdge * 0.95, rimOuter, d) *
+              (1.0 - smoothstep(rimOuter * 0.95, shadOuter, d));
+
+            vec3 coreCol = vec3(0.96, 0.98, 1.00) * shimmer;
+            vec3 darkBlueEdge = vec3(0.06, 0.17, 0.36);
+            vec3 softShadow = vec3(0.03, 0.08, 0.16);
+
+            vec3 edgeCol = mix(softShadow, darkBlueEdge, clamp(blueRim * 1.4, 0.0, 1.0));
+            vec3 col = mix(edgeCol, coreCol, core);
+
+            float rimAlpha = blueRim * mix(0.52, 0.90, distBoost);
+            float shadAlpha = outerShadow * mix(0.16, 0.36, distBoost);
+            float alpha = clamp(max(core * 0.97, max(rimAlpha, shadAlpha)) * vColor.a, 0.0, 0.98);
+            alpha *= (1.0 - smoothstep(shadOuter * 0.82, shadOuter, d));
+            if (alpha < 0.01) discard;
+            gl_FragColor = vec4(col, alpha);
+            return;
+          }
+
+          // Colored tributaries: vivid core with a subtle dark shadow casing so pale/yellow lines read clearly on overview
+          float coreWidth = mix(0.28, 0.56, distBoost);
+          float core = 1.0 - smoothstep(coreWidth * 0.38, coreWidth, d);
+          float softGlow = exp(-d * d * mix(5.2, 2.7, distBoost));
+          float tribShadow =
+            smoothstep(coreWidth * 0.85, coreWidth * 1.18, d) *
+            (1.0 - smoothstep(0.78, 0.98, d));
+
+          vec3 coreCol = mix(baseCol, vec3(0.97, 0.99, 1.0), mix(0.28, 0.34, distBoost));
+          vec3 col = mix(baseCol * 0.90, coreCol, core) * shimmer;
+          col = mix(col, vec3(0.04, 0.09, 0.18), tribShadow * mix(0.22, 0.62, distBoost));
+
           float alpha = clamp(
-            (core * mix(0.88, 0.97, distBoost) + softGlow * mix(0.38, 0.54, distBoost) + bankRim * mix(0.06, 0.38, distBoost)) * vColor.a,
+            (core * mix(0.90, 0.98, distBoost) + softGlow * mix(0.36, 0.50, distBoost) + tribShadow * mix(0.18, 0.52, distBoost)) * vColor.a,
             0.0,
             0.97
           );
-          alpha *= (1.0 - smoothstep(0.78, 1.0, d));
+          alpha *= (1.0 - smoothstep(0.82, 1.0, d));
 
           if (alpha < 0.01) discard;
           gl_FragColor = vec4(col, alpha);

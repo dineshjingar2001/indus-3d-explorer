@@ -16,8 +16,8 @@ const CATEGORY_ICONS = {
   glacier: "\u2756",
   valley: "\u223F",
   dam: "\u26E8",
-  ghat: "\u2638",
-  temple: "\u26E9",
+  ghat: "\u25CF",
+  temple: "\u25CF",
 };
 
 const TIER_MAX_DIST_M = {

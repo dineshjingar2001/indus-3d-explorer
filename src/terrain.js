@@ -748,26 +748,34 @@ export class TerrainSystem {
           float sunNdotL = max(dot(N, uSunDir), 0.0);
           float skyFill = 0.5 + 0.5 * N.y;
 
-          vec3 sunLight = vec3(1.06, 1.03, 0.98) * (0.24 + 0.88 * sunNdotL);
-          vec3 hemiLight = mix(vec3(0.22, 0.28, 0.38), vec3(0.40, 0.50, 0.65), skyFill);
-
+          // Isolate genuine white snow/glaciers (high luminance + low colour chroma) from bright desert sand
+          float maxC = max(satColor.r, max(satColor.g, satColor.b));
+          float minC = min(satColor.r, min(satColor.g, satColor.b));
+          float chroma = maxC - minC;
           float luminance = dot(satColor, vec3(0.299, 0.587, 0.114));
+          float snowMask = smoothstep(0.42, 0.72, luminance) * (1.0 - smoothstep(0.08, 0.22, chroma));
+
+          // Natural neutral-cool alpine lighting (lower exposure & cooler R/G vs B to eliminate yellow cast
+          // without altering any satellite imagery files — bare slopes read earthy brown/grey)
+          vec3 sunLight = vec3(0.61, 0.66, 0.79) * (0.12 + 0.76 * sunNdotL);
+          vec3 hemiLight = mix(vec3(0.14, 0.17, 0.24), vec3(0.24, 0.28, 0.36), skyFill);
+
+          // Crisp directional relief on snow & glaciers so peaks stay white on sunlit faces with visible blue-grey slopes
+          vec3 snowSun = vec3(0.89, 0.90, 0.92) * (0.07 + 0.85 * sunNdotL);
+          vec3 snowHemi = mix(vec3(0.14, 0.19, 0.29), vec3(0.21, 0.26, 0.35), skyFill);
+
           vec3 viewDir = normalize(cameraPosition - vWorldPos);
           vec3 halfVec = normalize(uSunDir + viewDir);
-          float snowMask = smoothstep(0.45, 0.84, luminance);
-          float spec = pow(max(dot(N, halfVec), 0.0), 32.0) * snowMask * 0.025;
+          float spec = pow(max(dot(N, halfVec), 0.0), 36.0) * snowMask * 0.018;
 
-          // Keep valleys bright while preserving slope/ridge relief on sunlit high-altitude snow
-          vec3 snowSun = vec3(0.96, 0.97, 1.00) * (0.14 + 0.72 * sunNdotL);
-          vec3 snowHemi = mix(vec3(0.16, 0.22, 0.34), vec3(0.26, 0.34, 0.48), skyFill);
-          vec3 combinedLight = mix(sunLight + hemiLight, snowSun + snowHemi, snowMask * 0.85);
-          float aoShade = mix(mix(0.66, 1.08, ao), mix(0.56, 0.96, ao), snowMask);
+          vec3 combinedLight = mix(sunLight + hemiLight, snowSun + snowHemi, snowMask * 0.92);
+          float aoShade = mix(mix(0.58, 1.03, ao), mix(0.48, 0.99, ao), snowMask);
 
           vec3 lit = satColor * combinedLight * aoShade + spec;
 
-          // Soft-knee highlight compression above 0.62 so bright high-altitude snow never blows out to flat pure white
-          vec3 over = max(lit - vec3(0.62), vec3(0.0));
-          lit = min(lit, vec3(0.62)) + over / (vec3(1.0) + over * 2.8);
+          // Gentle highlight roll-off above 0.78 so snow peaks stay clean bright white while keeping slope shading
+          vec3 over = max(lit - vec3(0.78), vec3(0.0));
+          lit = min(lit, vec3(0.78)) + over / (vec3(1.0) + over * 2.3);
 
           float fogFactor = smoothstep(uFogNear, uFogFar, vCamDist);
           vec3 finalCol = mix(lit, uFogColor, fogFactor * 0.68);

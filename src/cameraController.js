@@ -76,6 +76,7 @@ export class CameraController {
       pauseEntryLookPos: null,
       orbitDriftRad: 0.0,
       focusedConfluence: null,
+      focusedExtraStop: null,
       riverFlightCompleted: false,
       canResumeRiverFlight: false,
     };
@@ -232,6 +233,7 @@ export class CameraController {
     this.flight.mode = "river";
     this.flight.pausingAtStop = null;
     this.flight.focusedConfluence = null;
+    this.flight.focusedExtraStop = null;
     this.flight.riverFlightCompleted = false;
     this.flight.canResumeRiverFlight = false;
     this.flight.pauseRemainingSec = 0;
@@ -258,6 +260,7 @@ export class CameraController {
     this.flight.mode = "tour";
     this.flight.pausingAtStop = null;
     this.flight.focusedConfluence = null;
+    this.flight.focusedExtraStop = null;
     this.flight.riverFlightCompleted = false;
     this.flight.canResumeRiverFlight = false;
     this.flight.pauseRemainingSec = 0;
@@ -319,6 +322,7 @@ export class CameraController {
     this.tween = null;
     this.flight.pausingAtStop = null;
     this.flight.focusedConfluence = null;
+    this.flight.focusedExtraStop = null;
     this.flight.pauseRemainingSec = 0;
     this.flight.progress = THREE.MathUtils.clamp(progress01, 0.0, 1.0);
     this.flight.canResumeRiverFlight = this.flight.mode === "river" && this.flight.progress < 0.96;
@@ -351,6 +355,7 @@ export class CameraController {
     }
     this.flight.progress = bestIdx / Math.max(1, samples.length - 1);
     this.flight.pausingAtStop = null;
+    this.flight.focusedExtraStop = null;
     this.flight.focusedConfluence = conf;
     this.onFlightStateChange(this.flight);
   }
@@ -467,6 +472,26 @@ export class CameraController {
       };
     }
 
+    if (this.flight.focusedExtraStop && !this.flight.playing) {
+      const fe = this.flight.focusedExtraStop;
+      const fmtBi = (en, hi) => {
+        if (this.langMode === "hi" && hi) return hi;
+        if (this.langMode === "both" && hi) return `${en} / ${hi}`;
+        return en;
+      };
+      return {
+        km: typeof fe.riverKm === "number" ? fe.riverKm : 0,
+        totalKm: typeof fe.riverTotalKm === "number" ? fe.riverTotalKm : 0,
+        eleM: typeof fe.elevationM === "number" ? fe.elevationM : s.eleM,
+        isTidal: false,
+        isClipped: Boolean(fe.isClipped),
+        riverName: fmtBi(fe.riverName || fe.label, fe.riverNameHi),
+        stage: fmtBi(fe.placeName || fe.label, fe.placeNameHi || fe.labelHi),
+        activeStopId: fe.id || null,
+        activeStopName: fe.placeName || fe.label || null,
+      };
+    }
+
     if (this.flight.focusedConfluence && !this.flight.playing) {
       const fc = this.flight.focusedConfluence;
       const kmVal = fc.riverKm ?? s.km;
@@ -514,6 +539,9 @@ export class CameraController {
   }
 
   flyToBookmark(bm, immediate = false) {
+    if (!bm?.isExtraStop) {
+      this.flight.focusedExtraStop = null;
+    }
     this.pauseRiverFlight();
     this.flight.canResumeRiverFlight = false;
     this.flight.pausingAtStop = null;
@@ -544,6 +572,7 @@ export class CameraController {
   }
 
   flyToWorldPoint(worldPt, desiredDistM = 11000) {
+    this.flight.focusedExtraStop = null;
     this.pauseRiverFlight();
     this.flight.canResumeRiverFlight = false;
     this.flight.pausingAtStop = null;
@@ -863,25 +892,28 @@ export class CameraController {
       }
     }
 
-    const curIdx = Math.min(samples.length - 1, Math.floor(this.flight.progress * (samples.length - 1)));
-    const cur = samples[curIdx];
-    const px = xOfKm(cur.km);
-    const py = yOfEle(cur.eleM);
+    // Hide Indus playhead marker when viewing an off-Indus tributary waypoint (e.g. Kargil on Suru, Dras on Dras)
+    if (!this.flight.focusedExtraStop) {
+      const curIdx = Math.min(samples.length - 1, Math.floor(this.flight.progress * (samples.length - 1)));
+      const cur = samples[curIdx];
+      const px = xOfKm(cur.km);
+      const py = yOfEle(cur.eleM);
 
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.5 * dpr;
-    ctx.beginPath();
-    ctx.moveTo(px, padT - 3 * dpr);
-    ctx.lineTo(px, padT + plotH);
-    ctx.stroke();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(px, padT - 3 * dpr);
+      ctx.lineTo(px, padT + plotH);
+      ctx.stroke();
 
-    ctx.fillStyle = "#fbbf24";
-    ctx.beginPath();
-    ctx.arc(px, py, 4.2 * dpr, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#08111e";
-    ctx.lineWidth = 1.4 * dpr;
-    ctx.stroke();
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.arc(px, py, 4.2 * dpr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#08111e";
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.stroke();
+    }
   }
 
   dispose() {

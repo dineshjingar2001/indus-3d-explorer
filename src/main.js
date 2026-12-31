@@ -386,12 +386,18 @@ class IndusExplorerApp {
         if (this.labels) {
           this.labels.setActiveTourStop(bm.id === "overview" ? null : bm.id, bm.id === "overview" ? null : bm.label);
         }
-        // Sync bottom elevation profile slider if bookmark corresponds to a main-river confluence or milestone
+        // Sync bottom elevation profile slider if bookmark corresponds to an extra stop, main-river confluence, or milestone
         const conf = this._findConfluenceById(bm.id);
-        if (conf && typeof conf.riverKm === "number") {
+        if (bm.isExtraStop) {
+          this.camCtrl.flight.focusedConfluence = null;
+          this.camCtrl.flight.focusedExtraStop = bm;
+          this._updateFlightReadout();
+          this.camCtrl.drawElevationProfile(document.getElementById("profile-canvas"));
+        } else if (conf && typeof conf.riverKm === "number") {
           this.camCtrl.syncSliderToConfluence(conf);
         } else {
           this.camCtrl.flight.focusedConfluence = null;
+          this.camCtrl.flight.focusedExtraStop = null;
           const samples = this.camCtrl.flight.samples;
           const totalKm = samples.length ? samples[samples.length - 1].km : 0;
           const ms = (this.camCtrl.milestones || []).find(
@@ -551,6 +557,7 @@ class IndusExplorerApp {
       if (ov && this.camCtrl) {
         this.camCtrl.flyToBookmark(ov, false);
         this.camCtrl.flight.focusedConfluence = null;
+        this.camCtrl.flight.focusedExtraStop = null;
         for (const el of document.querySelectorAll("#bookmarks-bar .bookmark-btn")) {
           el.classList.toggle("active", el.dataset.bmid === "overview");
         }
@@ -809,6 +816,9 @@ class IndusExplorerApp {
     const conf = this._findConfluenceById(lm.id) || (lm.category === "confluence" ? this._findConfluenceById(lm.name) : null);
     if (conf && typeof conf.riverKm === "number") {
       this.camCtrl.syncSliderToConfluence(conf);
+    } else {
+      this._updateFlightReadout();
+      this.camCtrl.drawElevationProfile(document.getElementById("profile-canvas"));
     }
 
     const card = document.getElementById("inspector-card");
@@ -954,11 +964,20 @@ class IndusExplorerApp {
       btnOv.textContent = "Overview";
     }
     el.classList.remove("hidden");
+    const endPinId = this.reachData?.region?.wideEndView?.pinStopId;
+    const endPinName = this.reachData?.region?.wideEndView?.pinStopName;
+    if (this.labels && endPinId) {
+      this.labels.setActiveTourStop(endPinId, endPinName || endPinId);
+    }
   }
 
   _hideRiverEndCallout() {
     const el = document.getElementById("river-end-callout");
+    const wasOpen = Boolean(el && !el.classList.contains("hidden"));
     if (el) el.classList.add("hidden");
+    if (wasOpen && this.labels && !this.camCtrl?.flight?.pausingAtStop && !this.camCtrl?.flight?.focusedExtraStop) {
+      this.labels.setActiveTourStop(null, null);
+    }
   }
 
   _showStopCallout(durationMs = 5000, customCallout = null) {
@@ -991,7 +1010,8 @@ class IndusExplorerApp {
   _updateFlightReadout() {
     if (!this.camCtrl) return;
     const tele = this.camCtrl.getFlightTelemetry();
-    const clipHtml = this.reachData.rivers.flyPathClipped
+    const isClipped = tele.isClipped !== undefined ? tele.isClipped : this.reachData.rivers.flyPathClipped;
+    const clipHtml = isClipped
       ? `<span class="km-map-note"> (shown on this map)</span>`
       : "";
     document.getElementById("flight-river-name").textContent = tele.riverName;
@@ -1086,14 +1106,14 @@ class IndusExplorerApp {
       }
 
       const lodDesc = {
-        1: "Tier 1/4",
-        2: "Tier 2/4",
-        3: "Tier 3/4",
-        4: "Tier 4/4",
+        1: "T1",
+        2: "T2",
+        3: "T3",
+        4: "T4",
       };
       document.getElementById("lod-indicator").textContent = `${
         lodDesc[labelStats.effectiveGlobalTier]
-      } \u00B7 ${labelStats.shownCount} labels`;
+      } \u00B7 ${labelStats.shownCount}`;
 
       const tgt = this.camCtrl.controls.target;
       const { lon, lat } = this.reachData.projector.xzToLonLat(tgt.x, tgt.z);
