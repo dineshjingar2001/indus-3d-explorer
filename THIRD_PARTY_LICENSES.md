@@ -33,7 +33,7 @@ Source: https://threejs.org/
 
 ---
 
-## 2. Copernicus DEM — Global 30m (GLO-30 Public) — `data/reaches/ladakh-skardu/elevation_u16.bin`, `normal_ao_2048.jpg`
+## 2. Copernicus DEM — Global 30m (GLO-30 Public) — `data/reaches/*/elevation_u16.bin`, `normal_ao_2048.jpg`
 
 - **Provider**: European Space Agency (ESA) & Airbus Defence and Space (via Registry of Open Data on AWS)
 - **Attribution**: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
@@ -43,7 +43,7 @@ Source: https://threejs.org/
 
 ---
 
-## 3. Sentinel-2 Cloudless 2016 Edition — `data/reaches/ladakh-skardu/sentinel2_2016_*.jpg`, `detail_tiles/*_2016.jpg`
+## 3. Sentinel-2 Cloudless 2016 Edition — `data/reaches/*/sentinel2_2016_*.jpg`, `detail_tiles/*_2016.jpg`
 
 - **Provider**: EOX IT Services GmbH
 - **Attribution**: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017).
@@ -52,7 +52,7 @@ Source: https://threejs.org/
 
 ---
 
-## 4. OpenStreetMap Hydrography, Settlements, Peaks, Glaciers, Dams & Sacred Sites — `data/reaches/ladakh-skardu/*.json`
+## 4. OpenStreetMap Hydrography, Reservoirs, Settlements, Peaks, Glaciers, Dams & Landmarks — `data/reaches/*/*.json`
 
 - **Provider**: OpenStreetMap Contributors
 - **Attribution**: © OpenStreetMap contributors.

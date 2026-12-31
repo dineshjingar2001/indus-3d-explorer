@@ -812,9 +812,9 @@ class IndusExplorerApp {
     const distByTier = { 1: 15000, 2: 12000, 3: 8500, 4: 5800 };
     this.camCtrl.flyToWorldPoint(entry.worldPos, lm.isConfluenceCard ? 10500 : distByTier[lm.tier] || 11000);
 
-    // Clicking a main-river confluence card updates bottom slider, distance, and elevation
+    // Clicking a confluence card updates bottom slider, distance, and elevation
     const conf = this._findConfluenceById(lm.id) || (lm.category === "confluence" ? this._findConfluenceById(lm.name) : null);
-    if (conf && typeof conf.riverKm === "number") {
+    if (conf && (typeof conf.riverKm === "number" || typeof conf.parentTotalKm === "number")) {
       this.camCtrl.syncSliderToConfluence(conf);
     } else {
       this._updateFlightReadout();

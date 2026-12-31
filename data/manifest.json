@@ -17,6 +17,22 @@
         665,
         7622
       ]
+    },
+    {
+      "id": "skardu-attock",
+      "name": "Skardu to Attock",
+      "nameEn": "Skardu to Attock",
+      "nameHi": "स्कर्दू से अटक",
+      "status": "active",
+      "path": "data/reaches/skardu-attock/region.json",
+      "riverKmSpan": [
+        0,
+        740.6
+      ],
+      "elevationSpanM": [
+        234,
+        8015
+      ]
     }
   ]
 }

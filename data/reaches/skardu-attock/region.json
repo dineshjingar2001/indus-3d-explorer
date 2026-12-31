@@ -1,0 +1,613 @@
+{
+  "id": "skardu-attock",
+  "name": "Skardu to Attock",
+  "nameHi": "स्कर्दू से अटक",
+  "basin": "Upper Indus River Gorge & Foothills",
+  "reachOrder": 2,
+  "bbox": {
+    "lonMin": 71.4,
+    "latMin": 33.45,
+    "lonMax": 75.85,
+    "latMax": 36.6
+  },
+  "projection": {
+    "type": "LocalMetricEquirectangular",
+    "centerLon": 73.625,
+    "centerLat": 35.025000000000006,
+    "metersPerDegLon": 91160.137,
+    "metersPerDegLat": 111000.0,
+    "worldWidthM": 405662.6,
+    "worldDepthM": 349650.0
+  },
+  "defaultVerticalScale": 1.0,
+  "showExaggerationBadge": false,
+  "profileAutoScale": true,
+  "cameraFarM": 1400000.0,
+  "maxOrbitDistanceM": 1100000.0,
+  "fogNearM": 880000.0,
+  "fogFarM": 1400000.0,
+  "labelDistScale": 3.5,
+  "beaconScaleMax": 2.8,
+  "ribbonResampleStepM": 180.0,
+  "ribbonMaxClearM": 80.0,
+  "ribbonViewBiasMaxM": 95.0,
+  "flyDurationSec": 90.0,
+  "flyStepKm": 1.0,
+  "flyCamBackM": 7200.0,
+  "flyCamHeightM": 2900.0,
+  "flyMinGroundM": 440.0,
+  "tourApproachOffset": 0.014,
+  "restartLabel": "Restart at Skardu (0 km)",
+  "wideEndView": {
+    "camLon": 72.52,
+    "camLat": 34.06,
+    "camAltM": 28500.0,
+    "lookLon": 72.22,
+    "lookLat": 33.74,
+    "lookAltM": 400.0,
+    "pinStopId": "attock",
+    "pinStopName": "Attock"
+  },
+  "closingCallout": {
+    "hi": "नक्शा यहाँ समाप्त होता है, सिंधु आगे पंजाब के मैदानों की ओर बहती है",
+    "en": "The map ends here. The Indus flows on towards the plains of Punjab."
+  },
+  "tour": {
+    "id": "skardu-attock-tour",
+    "buttonLabel": "Indus Gorge Tour",
+    "waitForStopCalloutOnScreen": true,
+    "stops": [
+      {
+        "id": "skardu",
+        "order": 1,
+        "name": "Skardu",
+        "nameHi": "स्कर्दू",
+        "shortLabel": "Skardu",
+        "shortLabelHi": "स्कर्दू",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 25.6,
+        "elevationM": 2188.0,
+        "lon": 75.65531,
+        "lat": 35.28713,
+        "camOffsetKm": [
+          11.0,
+          8.8,
+          16.5
+        ]
+      },
+      {
+        "id": "gilgit_conf",
+        "order": 2,
+        "name": "Gilgit Confluence",
+        "nameHi": "गिलगित संगम",
+        "shortLabel": "Gilgit Conf.",
+        "shortLabelHi": "गिलगित संगम",
+        "primaryRiver": "Indus",
+        "joiningRiver": "Gilgit",
+        "riverKm": 185.5,
+        "elevationM": 1250.3,
+        "lon": 74.62433,
+        "lat": 35.74167,
+        "camOffsetKm": [
+          7.5,
+          7.2,
+          12.5
+        ]
+      },
+      {
+        "id": "nanga_parbat",
+        "order": 3,
+        "name": "Nanga Parbat View",
+        "nameHi": "नंगा पर्वत",
+        "shortLabel": "Nanga Parbat",
+        "shortLabelHi": "नंगा पर्वत",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 242.1,
+        "elevationM": 1104.2,
+        "lon": 74.4955,
+        "lat": 35.3532,
+        "camOffsetKm": [
+          -19.41,
+          6.47,
+          -28.93
+        ],
+        "callout": {
+          "hi": "नंगा पर्वत (8,126 मी): नीचे बहती सिंधु (1,104 मी) से लगभग 7,022 मीटर ऊपर",
+          "en": "Nanga Parbat (8,126 m): about 7,022 m above the Indus below (1,104 m)"
+        }
+      },
+      {
+        "id": "chilas",
+        "order": 4,
+        "name": "Chilas",
+        "nameHi": "चिलास",
+        "shortLabel": "Chilas",
+        "shortLabelHi": "चिलास",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 276.8,
+        "elevationM": 1002.7,
+        "lon": 74.09631,
+        "lat": 35.4195,
+        "camOffsetKm": [
+          8.0,
+          7.0,
+          14.0
+        ]
+      },
+      {
+        "id": "dasu",
+        "order": 5,
+        "name": "Dasu",
+        "nameHi": "दासू",
+        "shortLabel": "Dasu",
+        "shortLabelHi": "दासू",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 400.0,
+        "elevationM": 751.1,
+        "lon": 73.22401,
+        "lat": 35.26864,
+        "camOffsetKm": [
+          -9.0,
+          7.5,
+          13.0
+        ]
+      },
+      {
+        "id": "besham",
+        "order": 6,
+        "name": "Besham",
+        "nameHi": "बेशाम",
+        "shortLabel": "Besham",
+        "shortLabelHi": "बेशाम",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 460.5,
+        "elevationM": 574.2,
+        "lon": 72.87903,
+        "lat": 34.92925,
+        "camOffsetKm": [
+          -9.5,
+          7.0,
+          12.5
+        ]
+      },
+      {
+        "id": "tarbela",
+        "order": 7,
+        "name": "Tarbela Dam",
+        "nameHi": "तरबेला बाँध",
+        "shortLabel": "Tarbela",
+        "shortLabelHi": "तरबेला",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 597.8,
+        "elevationM": 467.0,
+        "lon": 72.7376,
+        "lat": 34.1083,
+        "camOffsetKm": [
+          -11.5,
+          11.8,
+          19.5
+        ]
+      },
+      {
+        "id": "kabul_conf",
+        "order": 8,
+        "name": "Kabul Confluence",
+        "nameHi": "काबुल संगम",
+        "shortLabel": "Kabul Conf.",
+        "shortLabelHi": "काबुल संगम",
+        "primaryRiver": "Indus",
+        "joiningRiver": "Kabul",
+        "riverKm": 657.5,
+        "elevationM": 268.5,
+        "lon": 72.23336,
+        "lat": 33.91659,
+        "camOffsetKm": [
+          8.5,
+          7.2,
+          13.0
+        ]
+      },
+      {
+        "id": "attock",
+        "order": 9,
+        "name": "Attock",
+        "nameHi": "अटक",
+        "shortLabel": "Attock",
+        "shortLabelHi": "अटक",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 675.1,
+        "elevationM": 261.0,
+        "lon": 72.29703,
+        "lat": 33.76633,
+        "camOffsetKm": [
+          16.5,
+          9.8,
+          6.5
+        ]
+      }
+    ]
+  },
+  "cameraBookmarks": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "labelHi": "पूरा नक्शा",
+      "targetLon": 73.65,
+      "targetLat": 34.92,
+      "camOffsetKm": [
+        25.0,
+        345.0,
+        385.0
+      ],
+      "phoneTargetLon": 73.55,
+      "phoneTargetLat": 34.72,
+      "phoneCamOffsetKm": [
+        -275.0,
+        725.0,
+        305.0
+      ]
+    },
+    {
+      "id": "skardu",
+      "label": "Skardu",
+      "labelHi": "स्कर्दू",
+      "targetLon": 75.65531,
+      "targetLat": 35.28713,
+      "camOffsetKm": [
+        11.0,
+        8.8,
+        16.5
+      ]
+    },
+    {
+      "id": "gilgit_conf",
+      "label": "Gilgit Conf.",
+      "labelHi": "गिलगित संगम",
+      "targetLon": 74.62433,
+      "targetLat": 35.74167,
+      "camOffsetKm": [
+        7.5,
+        7.2,
+        12.5
+      ]
+    },
+    {
+      "id": "nanga_parbat",
+      "label": "Nanga Parbat",
+      "labelHi": "नंगा पर्वत",
+      "targetLon": 74.4955,
+      "targetLat": 35.3532,
+      "camOffsetKm": [
+        -19.41,
+        6.47,
+        -28.93
+      ]
+    },
+    {
+      "id": "chilas",
+      "label": "Chilas",
+      "labelHi": "चिलास",
+      "targetLon": 74.09631,
+      "targetLat": 35.4195,
+      "camOffsetKm": [
+        8.0,
+        7.0,
+        14.0
+      ]
+    },
+    {
+      "id": "dasu",
+      "label": "Dasu",
+      "labelHi": "दासू",
+      "targetLon": 73.22401,
+      "targetLat": 35.26864,
+      "camOffsetKm": [
+        -9.0,
+        7.5,
+        13.0
+      ]
+    },
+    {
+      "id": "besham",
+      "label": "Besham",
+      "labelHi": "बेशाम",
+      "targetLon": 72.87903,
+      "targetLat": 34.92925,
+      "camOffsetKm": [
+        -9.5,
+        7.0,
+        12.5
+      ]
+    },
+    {
+      "id": "tarbela",
+      "label": "Tarbela",
+      "labelHi": "तरबेला",
+      "targetLon": 72.7376,
+      "targetLat": 34.1083,
+      "camOffsetKm": [
+        -11.5,
+        11.8,
+        19.5
+      ]
+    },
+    {
+      "id": "kabul_conf",
+      "label": "Kabul Conf.",
+      "labelHi": "काबुल संगम",
+      "targetLon": 72.23336,
+      "targetLat": 33.91659,
+      "camOffsetKm": [
+        8.5,
+        7.2,
+        13.0
+      ]
+    },
+    {
+      "id": "attock",
+      "label": "Attock",
+      "labelHi": "अटक",
+      "targetLon": 72.29703,
+      "targetLat": 33.76633,
+      "camOffsetKm": [
+        16.5,
+        9.8,
+        6.5
+      ]
+    },
+    {
+      "id": "gilgit",
+      "label": "Gilgit",
+      "labelHi": "गिलगित",
+      "placeName": "Gilgit",
+      "placeNameHi": "गिलगित",
+      "riverId": "gilgit",
+      "riverName": "Gilgit River",
+      "riverNameHi": "गिलगित नदी",
+      "riverKm": 212.4,
+      "riverTotalKm": 258.1,
+      "elevationM": 1450.3,
+      "isClipped": false,
+      "isExtraStop": true,
+      "targetLon": 74.31404,
+      "targetLat": 35.92081,
+      "camOffsetKm": [
+        10.0,
+        7.8,
+        14.5
+      ]
+    },
+    {
+      "id": "hunza",
+      "label": "Hunza",
+      "labelHi": "हुंज़ा",
+      "placeName": "Hunza",
+      "placeNameHi": "हुंज़ा",
+      "riverId": "hunza",
+      "riverName": "Hunza River",
+      "riverNameHi": "हुंज़ा नदी",
+      "riverKm": 67.9,
+      "riverTotalKm": 153.3,
+      "elevationM": 2068.1,
+      "isClipped": false,
+      "isExtraStop": true,
+      "targetLon": 74.65934,
+      "targetLat": 36.32706,
+      "camOffsetKm": [
+        -8.5,
+        7.5,
+        14.5
+      ]
+    }
+  ],
+  "terrain": {
+    "elevationFile": "elevation_u16.bin",
+    "riverCarveFile": "river_carve_sparse.bin",
+    "cols": 2049,
+    "rows": 1665,
+    "eleMinM": 233.5,
+    "eleMaxM": 8015.43,
+    "sourceResolutionM": 30,
+    "base4KUpgradeDistM": 105000,
+    "detailPatchMaxDistM": 58000,
+    "detailPatchRadiusDeg": 0.22,
+    "textures": {
+      "satelliteHigh": "sentinel2_2016_4096.jpg",
+      "satelliteBalanced": "sentinel2_2016_2048.jpg",
+      "normalAo": "normal_ao_2048.jpg"
+    },
+    "imageryEditions": {
+      "2016": {
+        "label": "2016 Cloudless (CC BY 4.0)",
+        "satelliteHigh": "sentinel2_2016_4096.jpg",
+        "satelliteBalanced": "sentinel2_2016_2048.jpg",
+        "attributionShort": "Sentinel-2 cloudless (s2maps.eu) by EOX — Copernicus 2016–17 (CC BY 4.0)",
+        "attributionFull": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017) — CC BY 4.0"
+      }
+    },
+    "adaptiveMesh": {
+      "riverDistFile": "river_dist_u8.bin",
+      "distCols": 513,
+      "distRows": 417,
+      "maxCellSize": 8,
+      "fineRadiusKm": 2.4,
+      "midRadiusKm": 5.8,
+      "coarseRadiusKm": 15.0
+    },
+    "detailPatches": [
+      {
+        "id": "skardu",
+        "name": "Skardu",
+        "file": "detail_tiles/skardu_s2_2016.jpg",
+        "file2016": "detail_tiles/skardu_s2_2016.jpg",
+        "centerLon": 75.65531,
+        "centerLat": 35.28713,
+        "uvBounds": [
+          0.906811,
+          0.532422,
+          1.0,
+          0.63401
+        ]
+      },
+      {
+        "id": "gilgit_conf",
+        "name": "Gilgit Confluence",
+        "file": "detail_tiles/gilgit_conf_s2_2016.jpg",
+        "file2016": "detail_tiles/gilgit_conf_s2_2016.jpg",
+        "centerLon": 74.62433,
+        "centerLat": 35.74167,
+        "uvBounds": [
+          0.67513,
+          0.676721,
+          0.774007,
+          0.778308
+        ]
+      },
+      {
+        "id": "nanga_parbat",
+        "name": "Nanga Parbat View",
+        "file": "detail_tiles/nanga_parbat_s2_2016.jpg",
+        "file2016": "detail_tiles/nanga_parbat_s2_2016.jpg",
+        "centerLon": 74.4955,
+        "centerLat": 35.3532,
+        "uvBounds": [
+          0.64618,
+          0.553397,
+          0.745056,
+          0.654984
+        ]
+      },
+      {
+        "id": "chilas",
+        "name": "Chilas",
+        "file": "detail_tiles/chilas_s2_2016.jpg",
+        "file2016": "detail_tiles/chilas_s2_2016.jpg",
+        "centerLon": 74.09631,
+        "centerLat": 35.4195,
+        "uvBounds": [
+          0.556474,
+          0.574444,
+          0.655351,
+          0.676032
+        ]
+      },
+      {
+        "id": "dasu",
+        "name": "Dasu",
+        "file": "detail_tiles/dasu_s2_2016.jpg",
+        "file2016": "detail_tiles/dasu_s2_2016.jpg",
+        "centerLon": 73.22401,
+        "centerLat": 35.26864,
+        "uvBounds": [
+          0.360452,
+          0.526552,
+          0.459328,
+          0.62814
+        ]
+      },
+      {
+        "id": "besham",
+        "name": "Besham",
+        "file": "detail_tiles/besham_s2_2016.jpg",
+        "file2016": "detail_tiles/besham_s2_2016.jpg",
+        "centerLon": 72.87903,
+        "centerLat": 34.92925,
+        "uvBounds": [
+          0.282928,
+          0.41881,
+          0.381804,
+          0.520397
+        ]
+      },
+      {
+        "id": "tarbela",
+        "name": "Tarbela Dam",
+        "file": "detail_tiles/tarbela_s2_2016.jpg",
+        "file2016": "detail_tiles/tarbela_s2_2016.jpg",
+        "centerLon": 72.7376,
+        "centerLat": 34.1083,
+        "uvBounds": [
+          0.251146,
+          0.15819,
+          0.350022,
+          0.259778
+        ]
+      },
+      {
+        "id": "kabul_conf",
+        "name": "Kabul Confluence",
+        "file": "detail_tiles/kabul_conf_s2_2016.jpg",
+        "file2016": "detail_tiles/kabul_conf_s2_2016.jpg",
+        "centerLon": 72.23336,
+        "centerLat": 33.91659,
+        "uvBounds": [
+          0.137834,
+          0.09733,
+          0.23671,
+          0.198917
+        ]
+      },
+      {
+        "id": "attock",
+        "name": "Attock",
+        "file": "detail_tiles/attock_s2_2016.jpg",
+        "file2016": "detail_tiles/attock_s2_2016.jpg",
+        "centerLon": 72.29703,
+        "centerLat": 33.76633,
+        "uvBounds": [
+          0.152142,
+          0.049629,
+          0.251018,
+          0.151216
+        ]
+      },
+      {
+        "id": "gilgit",
+        "name": "Gilgit",
+        "file": "detail_tiles/gilgit_s2_2016.jpg",
+        "file2016": "detail_tiles/gilgit_s2_2016.jpg",
+        "centerLon": 74.31404,
+        "centerLat": 35.92081,
+        "uvBounds": [
+          0.605402,
+          0.73359,
+          0.704279,
+          0.835178
+        ]
+      },
+      {
+        "id": "hunza",
+        "name": "Hunza",
+        "file": "detail_tiles/hunza_s2_2016.jpg",
+        "file2016": "detail_tiles/hunza_s2_2016.jpg",
+        "centerLon": 74.65934,
+        "centerLat": 36.32706,
+        "uvBounds": [
+          0.682998,
+          0.862559,
+          0.781874,
+          0.964146
+        ]
+      }
+    ]
+  },
+  "datasets": {
+    "rivers": "rivers.json",
+    "glaciers": "glaciers.json",
+    "waterBodies": "water_bodies.json",
+    "sources": "sources.json",
+    "landmarks": [
+      "places.json",
+      "peaks.json",
+      "glaciers_valleys.json",
+      "dams_ghats_temples.json"
+    ]
+  }
+}

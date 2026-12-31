@@ -342,7 +342,15 @@ export class CameraController {
     const samples = this.flight.samples;
     if (!conf || !samples.length) return;
     const targetKm = conf.riverKm;
-    if (typeof targetKm !== "number") return;
+    if (typeof targetKm !== "number") {
+      if (typeof conf.parentTotalKm === "number") {
+        this.flight.pausingAtStop = null;
+        this.flight.focusedExtraStop = null;
+        this.flight.focusedConfluence = conf;
+        this.onFlightStateChange(this.flight);
+      }
+      return;
+    }
 
     let bestIdx = 0;
     let bestDiff = Infinity;
@@ -494,7 +502,9 @@ export class CameraController {
 
     if (this.flight.focusedConfluence && !this.flight.playing) {
       const fc = this.flight.focusedConfluence;
-      const kmVal = fc.riverKm ?? s.km;
+      const isSecondary = typeof fc.riverKm !== "number" && typeof fc.parentTotalKm === "number";
+      const kmVal = isSecondary ? fc.parentRiverKm : (fc.riverKm ?? s.km);
+      const totVal = isSecondary ? fc.parentTotalKm : samples[samples.length - 1].km;
       const isTidal = Boolean(fc.isTidal || (typeof tidalKm === "number" && kmVal >= tidalKm));
       const shortRivers =
         fc.primaryRiver && fc.joiningRiver
@@ -502,9 +512,10 @@ export class CameraController {
           : fc.name;
       return {
         km: kmVal,
-        totalKm: samples[samples.length - 1].km,
+        totalKm: totVal,
         eleM: fc.elevationM,
         isTidal,
+        isClipped: isSecondary ? Boolean(fc.parentIsClipped) : undefined,
         riverName: shortRivers,
         stage: /\bconfluence\b/i.test(fc.name) ? fc.name : `${fc.name} Confluence`,
         activeStopId: fc.id || null,

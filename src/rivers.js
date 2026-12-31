@@ -1072,8 +1072,8 @@ export class RiverSystem {
     for (const st of structs) {
       const pts = st.points;
       if (!pts || pts.length < 2) continue;
-      const halfW = 16.0;
-      const heightM = 18.0;
+      const halfW = st.halfWidthM || 16.0;
+      const heightM = st.heightM || 18.0;
 
       const worldPts = pts.map((p) => {
         const { x, z } = this.projector.lonLatToXZ(p[0], p[1]);
