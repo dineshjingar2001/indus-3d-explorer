@@ -1,0 +1,608 @@
+{
+  "id": "ladakh-skardu",
+  "name": "Ladakh to Skardu",
+  "nameHi": "लद्दाख से स्कर्दू",
+  "basin": "Upper Indus River Basin",
+  "reachOrder": 1,
+  "bbox": {
+    "lonMin": 75.2,
+    "latMin": 33.05,
+    "lonMax": 78.9,
+    "latMax": 35.6
+  },
+  "projection": {
+    "type": "LocalMetricEquirectangular",
+    "centerLon": 77.05000000000001,
+    "centerLat": 34.325,
+    "metersPerDegLon": 92010.554,
+    "metersPerDegLat": 111132.92,
+    "worldWidthM": 340439.0,
+    "worldDepthM": 283388.9
+  },
+  "defaultVerticalScale": 1.0,
+  "showExaggerationBadge": false,
+  "profileAutoScale": true,
+  "cameraFarM": 1200000.0,
+  "maxOrbitDistanceM": 950000.0,
+  "fogNearM": 750000.0,
+  "fogFarM": 1200000.0,
+  "labelDistScale": 3.2,
+  "beaconScaleMax": 2.8,
+  "ribbonResampleStepM": 180.0,
+  "ribbonMaxClearM": 80.0,
+  "ribbonViewBiasMaxM": 95.0,
+  "flyDurationSec": 82.0,
+  "flyStepKm": 0.9,
+  "flyCamBackM": 6800.0,
+  "flyCamHeightM": 2800.0,
+  "flyMinGroundM": 420.0,
+  "tourApproachOffset": 0.015,
+  "restartLabel": "Restart at Nyoma (0 km)",
+  "wideEndView": {
+    "camLon": 75.88,
+    "camLat": 35.16,
+    "camAltM": 21000.0,
+    "lookLon": 75.46,
+    "lookLat": 35.38,
+    "lookAltM": 2200.0
+  },
+  "closingCallout": {
+    "hi": "नक्शा यहाँ समाप्त होता है, सिंधु आगे नंगा पर्वत की ओर बहती है",
+    "en": "The map ends here. The Indus flows on towards Nanga Parbat."
+  },
+  "tour": {
+    "id": "indus-tour",
+    "buttonLabel": "Indus Tour",
+    "waitForStopCalloutOnScreen": true,
+    "stops": [
+      {
+        "id": "nyoma",
+        "order": 1,
+        "name": "Nyoma",
+        "nameHi": "न्योमा",
+        "shortLabel": "Nyoma",
+        "shortLabelHi": "न्योमा",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 32.7,
+        "elevationM": 4132.8,
+        "lon": 78.64966,
+        "lat": 33.20548,
+        "camOffsetKm": [
+          10.0,
+          7.5,
+          13.0
+        ]
+      },
+      {
+        "id": "upshi",
+        "order": 2,
+        "name": "Upshi",
+        "nameHi": "उपशी",
+        "shortLabel": "Upshi",
+        "shortLabelHi": "उपशी",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 163.5,
+        "elevationM": 3391.5,
+        "lon": 77.81363,
+        "lat": 33.8302,
+        "camOffsetKm": [
+          9.5,
+          6.8,
+          12.5
+        ]
+      },
+      {
+        "id": "leh",
+        "order": 3,
+        "name": "Leh",
+        "nameHi": "लेह",
+        "shortLabel": "Leh",
+        "shortLabelHi": "लेह",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 207.3,
+        "elevationM": 3202.7,
+        "lon": 77.58481,
+        "lat": 34.1642,
+        "camOffsetKm": [
+          9.0,
+          8.2,
+          14.5
+        ]
+      },
+      {
+        "id": "nimmu",
+        "order": 4,
+        "name": "Nimmu (Zanskar Confluence)",
+        "nameHi": "निम्मू (ज़ांस्कर संगम)",
+        "shortLabel": "Nimmu",
+        "shortLabelHi": "निम्मू",
+        "primaryRiver": "Indus",
+        "joiningRiver": "Zanskar",
+        "riverKm": 235.7,
+        "elevationM": 3106.6,
+        "lon": 77.33206,
+        "lat": 34.16542,
+        "camOffsetKm": [
+          -7.5,
+          6.2,
+          11.5
+        ],
+        "callout": {
+          "hi": "यहाँ ज़ांस्कर नदी सिंधु से मिलती है",
+          "en": "Here the Zanskar joins the Indus"
+        }
+      },
+      {
+        "id": "khaltse",
+        "order": 5,
+        "name": "Khaltse",
+        "nameHi": "खलत्से",
+        "shortLabel": "Khaltse",
+        "shortLabelHi": "खलत्से",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 293.3,
+        "elevationM": 2953.6,
+        "lon": 76.88187,
+        "lat": 34.32272,
+        "camOffsetKm": [
+          8.5,
+          6.8,
+          12.0
+        ]
+      },
+      {
+        "id": "suru_conf",
+        "order": 6,
+        "name": "Suru Confluence",
+        "nameHi": "सुरू संगम",
+        "shortLabel": "Suru",
+        "shortLabelHi": "सुरू",
+        "primaryRiver": "Indus",
+        "joiningRiver": "Suru",
+        "riverKm": 386.8,
+        "elevationM": 2527.4,
+        "lon": 76.21735,
+        "lat": 34.74573,
+        "camOffsetKm": [
+          6.5,
+          10.2,
+          -9.5
+        ]
+      },
+      {
+        "id": "shyok_conf",
+        "order": 7,
+        "name": "Shyok Confluence",
+        "nameHi": "श्योक संगम",
+        "shortLabel": "Shyok",
+        "shortLabelHi": "श्योक",
+        "primaryRiver": "Indus",
+        "joiningRiver": "Shyok",
+        "riverKm": 467.2,
+        "elevationM": 2283.2,
+        "lon": 75.91622,
+        "lat": 35.22909,
+        "camOffsetKm": [
+          -8.0,
+          7.5,
+          13.5
+        ]
+      },
+      {
+        "id": "skardu",
+        "order": 8,
+        "name": "Skardu",
+        "nameHi": "स्कर्दू",
+        "shortLabel": "Skardu",
+        "shortLabelHi": "स्कर्दू",
+        "primaryRiver": "Indus",
+        "joiningRiver": null,
+        "riverKm": 508.3,
+        "elevationM": 2187.0,
+        "lon": 75.65531,
+        "lat": 35.28713,
+        "camOffsetKm": [
+          11.0,
+          8.8,
+          16.5
+        ]
+      }
+    ]
+  },
+  "cameraBookmarks": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "labelHi": "पूरा नक्शा",
+      "targetLon": 77.1,
+      "targetLat": 34.3,
+      "camOffsetKm": [
+        -35.0,
+        295.0,
+        320.0
+      ],
+      "phoneTargetLon": 77.36,
+      "phoneTargetLat": 34.04,
+      "phoneCamOffsetKm": [
+        265.0,
+        610.0,
+        245.0
+      ]
+    },
+    {
+      "id": "nyoma",
+      "label": "Nyoma",
+      "labelHi": "न्योमा",
+      "targetLon": 78.64966,
+      "targetLat": 33.20548,
+      "camOffsetKm": [
+        10.0,
+        7.5,
+        13.0
+      ]
+    },
+    {
+      "id": "upshi",
+      "label": "Upshi",
+      "labelHi": "उपशी",
+      "targetLon": 77.81363,
+      "targetLat": 33.8302,
+      "camOffsetKm": [
+        9.5,
+        6.8,
+        12.5
+      ]
+    },
+    {
+      "id": "leh",
+      "label": "Leh",
+      "labelHi": "लेह",
+      "targetLon": 77.58481,
+      "targetLat": 34.1642,
+      "camOffsetKm": [
+        9.0,
+        8.2,
+        14.5
+      ]
+    },
+    {
+      "id": "nimmu",
+      "label": "Nimmu",
+      "labelHi": "निम्मू",
+      "targetLon": 77.33206,
+      "targetLat": 34.16542,
+      "camOffsetKm": [
+        -7.5,
+        6.2,
+        11.5
+      ]
+    },
+    {
+      "id": "khaltse",
+      "label": "Khaltse",
+      "labelHi": "खलत्से",
+      "targetLon": 76.88187,
+      "targetLat": 34.32272,
+      "camOffsetKm": [
+        8.5,
+        6.8,
+        12.0
+      ]
+    },
+    {
+      "id": "suru_conf",
+      "label": "Suru",
+      "labelHi": "सुरू",
+      "targetLon": 76.21735,
+      "targetLat": 34.74573,
+      "camOffsetKm": [
+        6.5,
+        10.2,
+        -9.5
+      ]
+    },
+    {
+      "id": "shyok_conf",
+      "label": "Shyok",
+      "labelHi": "श्योक",
+      "targetLon": 75.91622,
+      "targetLat": 35.22909,
+      "camOffsetKm": [
+        -8.0,
+        7.5,
+        13.5
+      ]
+    },
+    {
+      "id": "skardu",
+      "label": "Skardu",
+      "labelHi": "स्कर्दू",
+      "targetLon": 75.65531,
+      "targetLat": 35.28713,
+      "camOffsetKm": [
+        11.0,
+        8.8,
+        16.5
+      ]
+    },
+    {
+      "id": "kargil",
+      "label": "Kargil",
+      "labelHi": "करगिल",
+      "isExtraStop": true,
+      "targetLon": 76.12558,
+      "targetLat": 34.5593,
+      "camOffsetKm": [
+        9.5,
+        7.2,
+        13.0
+      ]
+    },
+    {
+      "id": "dras",
+      "label": "Dras",
+      "labelHi": "द्रास",
+      "isExtraStop": true,
+      "targetLon": 75.75076,
+      "targetLat": 34.42927,
+      "camOffsetKm": [
+        9.0,
+        6.8,
+        12.5
+      ]
+    }
+  ],
+  "terrain": {
+    "elevationFile": "elevation_u16.bin",
+    "riverCarveFile": "river_carve_sparse.bin",
+    "cols": 1537,
+    "rows": 1281,
+    "eleMinM": 665.01,
+    "eleMaxM": 7622.33,
+    "sourceResolutionM": 30,
+    "base4KUpgradeDistM": 95000,
+    "detailPatchMaxDistM": 52000,
+    "detailPatchRadiusDeg": 0.18,
+    "textures": {
+      "satelliteHigh": "sentinel2_2016_4096.jpg",
+      "satelliteBalanced": "sentinel2_2016_2048.jpg",
+      "normalAo": "normal_ao_2048.jpg"
+    },
+    "imageryEditions": {
+      "2016": {
+        "label": "2016 Cloudless (CC BY 4.0)",
+        "satelliteHigh": "sentinel2_2016_4096.jpg",
+        "satelliteBalanced": "sentinel2_2016_2048.jpg",
+        "attributionShort": "Sentinel-2 cloudless (s2maps.eu) by EOX — Copernicus 2016–17 (CC BY 4.0)",
+        "attributionFull": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017) — CC BY 4.0"
+      }
+    },
+    "adaptiveMesh": {
+      "riverDistFile": "river_dist_u8.bin",
+      "distCols": 385,
+      "distRows": 321,
+      "maxCellSize": 8,
+      "fineRadiusKm": 2.2,
+      "midRadiusKm": 5.5,
+      "coarseRadiusKm": 14.0
+    },
+    "detailPatches": [
+      {
+        "id": "nyoma",
+        "name": "Nyoma",
+        "file": "detail_tiles/nyoma_s2_2016.jpg",
+        "file2016": "detail_tiles/nyoma_s2_2016.jpg",
+        "centerLon": 78.64966,
+        "centerLat": 33.20548,
+        "uvBounds": [
+          0.894503,
+          0.017835,
+          0.970178,
+          0.10411
+        ],
+        "bbox": [
+          78.50966,
+          33.09548,
+          78.78966,
+          33.31548
+        ]
+      },
+      {
+        "id": "upshi",
+        "name": "Upshi",
+        "file": "detail_tiles/upshi_s2_2016.jpg",
+        "file2016": "detail_tiles/upshi_s2_2016.jpg",
+        "centerLon": 77.81363,
+        "centerLat": 33.8302,
+        "uvBounds": [
+          0.668549,
+          0.262824,
+          0.744224,
+          0.349098
+        ],
+        "bbox": [
+          77.67363,
+          33.7202,
+          77.95363,
+          33.9402
+        ]
+      },
+      {
+        "id": "leh",
+        "name": "Leh",
+        "file": "detail_tiles/leh_s2_2016.jpg",
+        "file2016": "detail_tiles/leh_s2_2016.jpg",
+        "centerLon": 77.58481,
+        "centerLat": 34.1642,
+        "uvBounds": [
+          0.606705,
+          0.393804,
+          0.682381,
+          0.480078
+        ],
+        "bbox": [
+          77.44481,
+          34.0542,
+          77.72481,
+          34.2742
+        ]
+      },
+      {
+        "id": "nimmu",
+        "name": "Nimmu (Zanskar Confluence)",
+        "file": "detail_tiles/nimmu_s2_2016.jpg",
+        "file2016": "detail_tiles/nimmu_s2_2016.jpg",
+        "centerLon": 77.33206,
+        "centerLat": 34.16542,
+        "uvBounds": [
+          0.538395,
+          0.394282,
+          0.61407,
+          0.480557
+        ],
+        "bbox": [
+          77.19206,
+          34.05542,
+          77.47206,
+          34.27542
+        ]
+      },
+      {
+        "id": "khaltse",
+        "name": "Khaltse",
+        "file": "detail_tiles/khaltse_s2_2016.jpg",
+        "file2016": "detail_tiles/khaltse_s2_2016.jpg",
+        "centerLon": 76.88187,
+        "centerLat": 34.32272,
+        "uvBounds": [
+          0.416722,
+          0.455969,
+          0.492397,
+          0.542243
+        ],
+        "bbox": [
+          76.74187,
+          34.21272,
+          77.02187,
+          34.43272
+        ]
+      },
+      {
+        "id": "suru_conf",
+        "name": "Suru Confluence",
+        "file": "detail_tiles/suru_conf_s2_2016.jpg",
+        "file2016": "detail_tiles/suru_conf_s2_2016.jpg",
+        "centerLon": 76.21735,
+        "centerLat": 34.74573,
+        "uvBounds": [
+          0.237122,
+          0.621855,
+          0.312797,
+          0.708129
+        ],
+        "bbox": [
+          76.07735,
+          34.63573,
+          76.35735,
+          34.85573
+        ]
+      },
+      {
+        "id": "shyok_conf",
+        "name": "Shyok Confluence",
+        "file": "detail_tiles/shyok_conf_s2_2016.jpg",
+        "file2016": "detail_tiles/shyok_conf_s2_2016.jpg",
+        "centerLon": 75.91622,
+        "centerLat": 35.22909,
+        "uvBounds": [
+          0.155735,
+          0.811408,
+          0.231411,
+          0.897682
+        ],
+        "bbox": [
+          75.77622,
+          35.11909,
+          76.05622,
+          35.33909
+        ]
+      },
+      {
+        "id": "skardu",
+        "name": "Skardu",
+        "file": "detail_tiles/skardu_s2_2016.jpg",
+        "file2016": "detail_tiles/skardu_s2_2016.jpg",
+        "centerLon": 75.65531,
+        "centerLat": 35.28713,
+        "uvBounds": [
+          0.085219,
+          0.834169,
+          0.160895,
+          0.920443
+        ],
+        "bbox": [
+          75.51531,
+          35.17713,
+          75.79531,
+          35.39713
+        ]
+      },
+      {
+        "id": "kargil",
+        "name": "Kargil",
+        "file": "detail_tiles/kargil_s2_2016.jpg",
+        "file2016": "detail_tiles/kargil_s2_2016.jpg",
+        "centerLon": 76.12558,
+        "centerLat": 34.5593,
+        "uvBounds": [
+          0.212319,
+          0.548745,
+          0.287995,
+          0.63502
+        ],
+        "bbox": [
+          75.98558,
+          34.4493,
+          76.26558,
+          34.6693
+        ]
+      },
+      {
+        "id": "dras",
+        "name": "Dras",
+        "file": "detail_tiles/dras_s2_2016.jpg",
+        "file2016": "detail_tiles/dras_s2_2016.jpg",
+        "centerLon": 75.75076,
+        "centerLat": 34.42927,
+        "uvBounds": [
+          0.111016,
+          0.497753,
+          0.186692,
+          0.584027
+        ],
+        "bbox": [
+          75.61076,
+          34.31927,
+          75.89076,
+          34.53927
+        ]
+      }
+    ]
+  },
+  "datasets": {
+    "rivers": "rivers.json",
+    "glaciers": "glaciers.json",
+    "waterBodies": "water_bodies.json",
+    "sources": "sources.json",
+    "landmarks": [
+      "places.json",
+      "peaks.json",
+      "glaciers_valleys.json",
+      "dams_ghats_temples.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "reachId": "ladakh-skardu",
+  "terrainAdjustmentNote": "Riverbeds slightly adjusted (capped at 25 m) so rivers flow smoothly downhill at true 1x mountain relief.",
+  "knownDataNote": "Original OpenStreetMap river paths are stored unchanged alongside valley-snapped display lines (up to 150 m lateral search in the original Copernicus 30 m DEM). After Dras meets the Suru near Kargil, OpenStreetMap tags the final 24 km reach to the Indus as Shingo River (way/27055265); it is shown as the lower Suru reaching the Indus at the Suru confluence. Upper courses of Hanle, Zanskar, Shigar extend beyond this map's bounding box and are labeled 'shown on this map'.",
+  "sources": [
+    {
+      "category": "3D Elevation (DEM)",
+      "title": "Copernicus DEM GLO-30 (30 m)",
+      "provider": "European Space Agency (ESA) & Airbus Defence and Space via AWS Open Data",
+      "resolution": "30 m native (1 arc-second); 1537x1281 adaptive 2:1 quadtree mesh (~221 m fine river spacing)",
+      "license": "Copernicus DEM Open / Free Data License",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+    },
+    {
+      "category": "Satellite Imagery",
+      "title": "Sentinel-2 Cloudless (2016 Edition)",
+      "provider": "EOX IT Services GmbH",
+      "resolution": "2048x1536 initial balanced base, lazy 4096x3072 high base, plus 10 lazy 1024x1024 stop detail patches (original unmodified colours)",
+      "license": "CC BY 4.0",
+      "url": "https://s2maps.eu/",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)."
+    },
+    {
+      "category": "Hydrography, Peaks & Places",
+      "title": "OpenStreetMap Rivers, Towns, Peaks, Glaciers & Landmarks",
+      "provider": "OpenStreetMap Contributors (Overpass API)",
+      "resolution": "Vector centerlines & surveyed peak/settlement nodes",
+      "license": "ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors. Hindi names come from OSM name:hi where available; key stop and river names supplied by the editor are tagged in the JSON data."
+    },
+    {
+      "category": "3D WebGL Engine",
+      "title": "Three.js (r170)",
+      "provider": "Three.js Authors",
+      "resolution": "WebGL 2 custom terrain, adaptive quadtree & glowing river shaders",
+      "license": "MIT License",
+      "url": "https://threejs.org/",
+      "attribution": "Copyright © 2010-2024 three.js authors."
+    }
+  ]
+}

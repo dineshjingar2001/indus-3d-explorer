@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indus 3D River Explorer — Ladakh to Skardu</title>
+  <meta
+    name="description"
+    content="Explore the Indus River in 3D from Nyoma and Leh past Zanskar, Suru, Dras, Shyok, and Nubra valleys to Skardu with real satellite and elevation data, in Hindi and English. लद्दाख से स्कर्दू तक।"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Indus 3D River Explorer — Ladakh to Skardu" />
+  <meta
+    property="og:description"
+    content="Explore the Indus River in 3D from Nyoma and Leh past Zanskar, Suru, Dras, Shyok, and Nubra valleys to Skardu with real satellite and elevation data, in Hindi and English. लद्दाख से स्कर्दू तक।"
+  />
+  <meta property="og:url" content="https://dineshjingar2001.github.io/indus-3d-explorer/" />
+  <meta property="og:image" content="https://dineshjingar2001.github.io/indus-3d-explorer/preview-indus.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="3D view of the Indus and Zanskar river confluence at Nimmu surrounded by high mountain peaks with the title सिंधु 3D — Ladakh to Skardu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Indus 3D River Explorer — Ladakh to Skardu" />
+  <meta
+    name="twitter:description"
+    content="Explore the Indus River in 3D from Nyoma and Leh past Zanskar, Suru, Dras, Shyok, and Nubra valleys to Skardu with real satellite and elevation data, in Hindi and English. लद्दाख से स्कर्दू तक।"
+  />
+  <meta name="twitter:image" content="https://dineshjingar2001.github.io/indus-3d-explorer/preview-indus.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23081322' stroke='%2338e8ff' stroke-width='3'/><path d='M8 20 Q16 8 24 18' fill='none' stroke='%23e2e8f0' stroke-width='3' stroke-linecap='round'/></svg>" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- 3D WebGL Viewport -->
+  <div id="viewport" aria-label="3D Mountain Terrain and Indus River Canvas"></div>
+
+  <!-- Crisp SVG Leader Lines connecting offset Confluence Info Cards to exact junction points -->
+  <svg id="leader-lines-layer" aria-hidden="true"></svg>
+
+  <!-- Zero-Overlap Projected 3D Labels Overlay -->
+  <div id="labels-layer" aria-live="off"></div>
+
+  <!-- Loading Splash -->
+  <div id="loading-overlay">
+    <div class="loader-card">
+      <div class="loader-badge">REAL GIS &amp; REMOTE SENSING</div>
+      <h1>Indus 3D River Explorer</h1>
+      <p class="loader-sub">Nyoma &rarr; Upshi &rarr; Leh &rarr; Nimmu &rarr; Khaltse &rarr; Suru &rarr; Shyok &rarr; Skardu</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill" style="width: 8%"></div>
+      </div>
+      <div id="loading-status" class="loader-status">Initializing WebGL 2 terrain engine&hellip;</div>
+      <div class="loader-sources">
+        Copernicus DEM GLO-30 (30 m) &bull; Sentinel-2 Cloudless 2016 by EOX (CC BY 4.0) &bull; OpenStreetMap Contributors
+      </div>
+      <div class="loader-sources" style="margin-top:6px; opacity:0.85;">
+        Educational project. Heights and river paths are approximate. Not for navigation or safety use.
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <header id="top-hud">
+    <!-- Brand + Reach Selector + Search -->
+    <div class="hud-left glass-panel">
+      <div class="brand-row">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">INDUS 3D EXPLORER</div>
+          <div class="brand-reach-wrap">
+            <div id="reach-label-display" class="reach-label-display" aria-hidden="true">Ladakh to Skardu</div>
+            <select id="reach-select" title="Select Indus Basin Reach" aria-label="Select Indus Basin Reach"></select>
+          </div>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input
+          id="landmark-search"
+          type="search"
+          placeholder="Search places..."
+          autocomplete="off"
+        />
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+
+    <!-- Fly / Tour CTAs + Waypoint Bookmarks -->
+    <div class="hud-center glass-panel">
+      <button id="btn-river-tour" class="btn-tour-gold hidden" title="Fly down the Indus and pause at each milestone and confluence">
+        <span class="tour-icon">&#10022;</span>
+        <span id="tour-btn-label">Indus Tour</span>
+      </button>
+      <button id="btn-fly-river" class="btn-primary-glow" title="Smoothly fly continuously along the main river">
+        <span class="fly-icon">&#9654;</span>
+        <span id="fly-btn-label">Fly the River</span>
+      </button>
+      <div class="divider-v"></div>
+      <div id="bookmarks-bar" class="bookmarks-row" role="navigation" aria-label="River Milestones"></div>
+    </div>
+
+    <!-- Right Controls: Language / FPS / Quality / Display / Credits -->
+    <div class="hud-right glass-panel">
+      <div id="lang-switch" class="lang-group" role="group" aria-label="Label Language">
+        <button class="lang-btn active" data-lang="en" title="English labels">EN</button>
+        <button class="lang-btn" data-lang="hi" title="Hindi labels (OSM name:hi; falls back to English if missing)">हिं</button>
+        <button class="lang-btn" data-lang="both" title="Show both English and Hindi labels">Both</button>
+      </div>
+      <div class="perf-pill" title="Live frame rate &amp; GPU profile (tuned for Intel Iris Xe)">
+        <span id="fps-counter" class="fps-num">60</span>
+        <span class="fps-unit">FPS</span>
+      </div>
+      <select id="quality-select" class="compact-select" title="Graphics Quality Preset">
+        <option value="balanced" selected>Iris Xe Balanced (2K)</option>
+        <option value="high">High Detail (4K Sentinel-2)</option>
+        <option value="saver">Power Saver (Low Mesh)</option>
+      </select>
+      <button id="btn-settings" class="btn-ghost" title="Terrain &amp; Layer Settings" aria-expanded="false">
+        Layers &amp; Sun
+      </button>
+      <button id="btn-credits" class="btn-ghost btn-credits-accent" title="View Data Sources &amp; Citations">
+        Credits &amp; Data
+      </button>
+    </div>
+  </header>
+
+  <!-- Tour Stop 5-second Callout -->
+  <div id="stop-callout" class="stop-callout hidden" role="status" aria-live="polite">
+    यहाँ ज़ांस्कर नदी सिंधु से मिलती है / Here the Zanskar joins the Indus
+  </div>
+
+  <!-- Fly the River End-of-Map Closing Callout -->
+  <div id="river-end-callout" class="stop-callout river-end-callout hidden" role="status" aria-live="polite">
+    <div id="river-end-text" class="river-end-text">
+      The map ends here. The Indus flows on towards Nanga Parbat.
+    </div>
+    <div class="river-end-actions">
+      <button id="btn-river-end-again" class="river-end-btn river-end-btn-primary" type="button">Watch again</button>
+      <button id="btn-river-end-overview" class="river-end-btn" type="button">Overview</button>
+    </div>
+  </div>
+
+  <!-- Dynamic 3D Compass Rose & Metric Scale Bar -->
+  <div id="map-widgets" class="glass-panel" aria-label="Compass and Map Scale">
+    <button id="btn-compass" class="compass-btn" title="Compass — Click to align North up">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="rgba(6,13,24,0.8)" stroke="rgba(147,197,253,0.35)" stroke-width="1.2" />
+        <g id="compass-needle">
+          <polygon points="20,9 23.2,20 20,17.8 16.8,20" fill="#ef4444" />
+          <polygon points="20,34 23.2,20 20,22.2 16.8,20" fill="#94a3b8" />
+          <circle cx="20" cy="20" r="2.1" fill="#f8fafc" />
+          <text x="20" y="8" text-anchor="middle" font-size="6.8" font-weight="800" fill="#fca5a5" id="compass-n-label">N</text>
+        </g>
+      </svg>
+      <span id="compass-deg" class="compass-deg">0&deg; N</span>
+    </button>
+    <div class="scale-divider"></div>
+    <div class="scale-widget" title="Approximate ground scale at camera focus">
+      <div id="scale-label" class="scale-label">10 km</div>
+      <div id="scale-bar" class="scale-bar" style="width: 92px;">
+        <span class="scale-seg dark"></span>
+        <span class="scale-seg light"></span>
+        <span class="scale-seg dark"></span>
+        <span class="scale-seg light"></span>
+      </div>
+    </div>
+    <div id="exag-divider" class="scale-divider hidden"></div>
+    <div id="exag-badge" class="exag-badge hidden" title="Vertical terrain height exaggeration">Height exaggerated 1x</div>
+  </div>
+
+  <!-- Settings Popover -->
+  <aside id="settings-popover" class="glass-panel popover-panel hidden" aria-label="Terrain and Layer Controls">
+    <div class="popover-header">
+      <span>Terrain, Lighting &amp; Hydrography</span>
+      <button id="btn-close-settings" class="icon-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="control-group">
+      <label for="exaggeration-select">Vertical Scale (Elevation)</label>
+      <select id="exaggeration-select" class="full-select">
+        <option value="1.0" selected>1.0&times; &mdash; True Physical Height (1:1 Metric)</option>
+        <option value="1.25">1.25&times; &mdash; Subtle Relief Boost</option>
+        <option value="1.5">1.5&times; &mdash; Dramatic Relief</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="sun-azimuth">Sun Direction <span id="sun-label" class="muted-val">S Noon (185&deg;)</span></label>
+      <input id="sun-azimuth" type="range" min="0" max="360" value="185" />
+    </div>
+    <div class="control-group">
+      <label for="sun-elevation">Sun Elevation <span id="sun-ele-label" class="muted-val">72&deg; (High Noon)</span></label>
+      <input id="sun-elevation" type="range" min="14" max="85" value="72" />
+    </div>
+    <div class="control-checks">
+      <label class="check-row">
+        <input id="chk-tributaries" type="checkbox" checked />
+        <span>Show Joining Tributaries</span>
+      </label>
+      <label class="check-row">
+        <input id="chk-glacier-outline" type="checkbox" checked />
+        <span>Show Glacier Margins</span>
+      </label>
+      <label class="check-row">
+        <input id="chk-profile-bar" type="checkbox" checked />
+        <span>Show River Elevation Profile Bar</span>
+      </label>
+    </div>
+    <div class="controls-hint">
+      <strong>Controls:</strong> Left-drag Orbit &bull; Right-drag Pan &bull; Scroll Zoom &bull;
+      <code>WASD</code> / Arrows + <code>Q/E</code> Free-Fly (<code>Shift</code> fast) &bull; Double-click terrain to focus.
+      <div id="gpu-stats-line" style="margin-top:6px; font-family:var(--font-mono); font-size:10px; color:#7dd3fc;"></div>
+    </div>
+  </aside>
+
+  <!-- Selected Landmark / Coordinate Inspector Card -->
+  <aside id="inspector-card" class="glass-panel inspector-panel hidden" aria-live="polite">
+    <div class="inspector-top">
+      <span id="insp-badge" class="cat-badge">PEAK</span>
+      <button id="btn-close-inspector" class="icon-close" aria-label="Close details">&times;</button>
+    </div>
+    <h2 id="insp-title">Leh</h2>
+    <div id="insp-subtitle" class="insp-sub">Ladakh to Skardu</div>
+    <div class="insp-grid">
+      <div>
+        <span class="insp-k">Elevation</span>
+        <strong id="insp-ele">3,500 m</strong>
+      </div>
+      <div>
+        <span class="insp-k">Coordinates</span>
+        <strong id="insp-coords">34.1526&deg;N, 77.5771&deg;E</strong>
+      </div>
+      <div>
+        <span class="insp-k">Visibility Tier</span>
+        <strong id="insp-tier">Tier 1 (Macro)</strong>
+      </div>
+      <div>
+        <span class="insp-k">Source Reference</span>
+        <strong id="insp-osm">OSM node</strong>
+      </div>
+    </div>
+    <div class="insp-actions">
+      <button id="btn-insp-focus" class="btn-small-accent">Zoom Closer</button>
+    </div>
+  </aside>
+
+  <!-- Category Filters + Tributary Color Legend + Live Zoom LOD Indicator -->
+  <nav id="filter-bar" class="glass-panel" aria-label="Landmark Category Filters">
+    <div class="filter-chips" id="category-chips">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="confluence">Confluences</button>
+      <button class="chip" data-cat="place">Towns</button>
+      <button class="chip" data-cat="peak">Peaks</button>
+      <button class="chip" data-cat="glacier_valley">Glaciers</button>
+      <button class="chip" data-cat="dam">Dams</button>
+      <button class="chip" data-cat="sacred">Sacred</button>
+    </div>
+    <div id="river-legend" class="river-legend hidden" aria-label="River Tributary Colors"></div>
+    <div class="lod-readout" id="lod-indicator" title="Labels adapt dynamically to camera distance with strict zero-overlap collision culling">
+      LOD Tier 1&ndash;2 &bull; Major Towns &amp; Peaks
+    </div>
+  </nav>
+
+  <!-- Bottom River Flight Scrubber & Elevation Profile -->
+  <section id="flight-dock" class="glass-panel" aria-label="Fly the River Scrubber and Elevation Profile">
+    <div class="flight-controls-row">
+      <div class="flight-left">
+        <button id="btn-flight-toggle" class="btn-icon" title="Play / Pause River Flight">&#9654;</button>
+        <button id="btn-flight-restart" class="btn-icon" title="Restart at Nyoma (0 km)">&#8634;</button>
+        <div class="speed-group" role="group" aria-label="Flight Speed">
+          <button class="speed-btn" data-speed="0.5">0.5&times;</button>
+          <button class="speed-btn active" data-speed="1">1&times;</button>
+          <button class="speed-btn" data-speed="2">2&times;</button>
+          <button class="speed-btn" data-speed="4">4&times;</button>
+        </div>
+      </div>
+      <div class="flight-telemetry">
+        <span id="flight-river-name" class="tele-river">Indus River Profile</span>
+        <span class="tele-sep">&bull;</span>
+        <span id="flight-km" class="tele-stat">0.0 / 480.0 km</span>
+        <span class="tele-sep">&bull;</span>
+        <span id="flight-ele" class="tele-stat">4,180 m</span>
+        <span class="tele-sep">&bull;</span>
+        <span id="flight-stage" class="tele-stage">Click or drag profile to scrub Nyoma &rarr; Skardu</span>
+      </div>
+      <div class="flight-right">
+        <span id="cam-coords-readout" class="coords-mini">34.20&deg;N, 77.20&deg;E &bull; Cam 250 km</span>
+      </div>
+    </div>
+    <div class="profile-canvas-wrap">
+      <canvas id="profile-canvas" width="960" height="68"></canvas>
+    </div>
+  </section>
+
+  <!-- Compact Persistent Attribution Corner -->
+  <footer id="mini-attribution">
+    <span>Copernicus DEM 30m (ESA)</span> &bull;
+    <span id="attr-s2-text">Sentinel-2 cloudless (s2maps.eu) by EOX — Copernicus 2016–17 (CC BY 4.0)</span> &bull;
+    <span>&copy; OpenStreetMap contributors</span> &bull;
+    <button id="btn-inline-credits" class="link-btn">Full Citations</button>
+  </footer>
+
+  <!-- Full Credits & Data Sources Modal -->
+  <div id="credits-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="credits-heading">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div>
+          <div class="loader-badge">DATA PROVENANCE &amp; ATTRIBUTIONS</div>
+          <h2 id="credits-heading">Real Geospatial Datasets &amp; Citations</h2>
+        </div>
+        <button id="btn-close-credits" class="icon-close" aria-label="Close Credits">&times;</button>
+      </div>
+      <p class="modal-intro">
+        <strong>Educational project. Heights and river paths are approximate. Not for navigation or safety use.</strong><br />
+        Built with open geospatial datasets stored in <code>data/reaches/ladakh-skardu/</code>. Application code is MIT licensed; map and satellite datasets retain their respective open licenses listed below.
+      </p>
+      <div id="credits-list" class="credits-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

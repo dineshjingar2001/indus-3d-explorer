@@ -1,0 +1,22 @@
+{
+  "title": "Indus 3D River Explorer",
+  "defaultReach": "ladakh-skardu",
+  "reaches": [
+    {
+      "id": "ladakh-skardu",
+      "name": "Ladakh to Skardu",
+      "nameEn": "Ladakh to Skardu",
+      "nameHi": "लद्दाख से स्कर्दू",
+      "status": "active",
+      "path": "data/reaches/ladakh-skardu/region.json",
+      "riverKmSpan": [
+        0,
+        576.0
+      ],
+      "elevationSpanM": [
+        665,
+        7622
+      ]
+    }
+  ]
+}
