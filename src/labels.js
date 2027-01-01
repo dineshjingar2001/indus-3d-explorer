@@ -327,6 +327,7 @@ export class LabelSystem {
     if (stopSlug || stopName) {
       const confId = stopSlug ? `conf-${stopSlug}` : null;
       const slugLow = stopSlug ? String(stopSlug).toLowerCase() : "";
+      const slugWords = slugLow.replace(/_/g, " ").trim();
       const nameLow = stopName ? String(stopName).toLowerCase() : "";
       let best = null;
       for (const item of this.items) {
@@ -340,7 +341,11 @@ export class LabelSystem {
           break;
         }
         const lmNameLow = (lm.name || "").toLowerCase();
-        if ((nameLow && lmNameLow === nameLow) || (slugLow && lmNameLow === slugLow)) {
+        if (
+          (nameLow && lmNameLow === nameLow) ||
+          (slugLow && lmNameLow === slugLow) ||
+          (slugWords && lmNameLow === slugWords)
+        ) {
           if (!best || lm.tier < best.data.tier || (lm.tier === best.data.tier && lm.priority > best.data.priority)) {
             best = item;
           }
@@ -397,6 +402,7 @@ export class LabelSystem {
     const safeBottom = viewportH - this._cachedSafeBottomPad;
     const safeLeft = 10;
     const safeRight = viewportW - 10;
+    const horizonCullM = this.reachData.region?.horizonCullDistM || 0;
 
     const candidates = [];
 
@@ -415,6 +421,10 @@ export class LabelSystem {
       }
 
       const dist = camera.position.distanceTo(item.worldPos);
+      if (!isPinned && horizonCullM > 0 && orbitDistM < 85000 && dist > horizonCullM) {
+        this._hideItem(item);
+        continue;
+      }
       const maxAllowedDist = (TIER_MAX_DIST_M[lm.tier] || 20000) * distMultiplier;
       if (!isPinned && dist > maxAllowedDist) {
         this._hideItem(item);

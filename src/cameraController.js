@@ -234,6 +234,7 @@ export class CameraController {
     this.flight.pausingAtStop = null;
     this.flight.focusedConfluence = null;
     this.flight.focusedExtraStop = null;
+    this.flight.focusedStopStage = null;
     this.flight.riverFlightCompleted = false;
     this.flight.canResumeRiverFlight = false;
     this.flight.pauseRemainingSec = 0;
@@ -261,6 +262,7 @@ export class CameraController {
     this.flight.pausingAtStop = null;
     this.flight.focusedConfluence = null;
     this.flight.focusedExtraStop = null;
+    this.flight.focusedStopStage = null;
     this.flight.riverFlightCompleted = false;
     this.flight.canResumeRiverFlight = false;
     this.flight.pauseRemainingSec = 0;
@@ -323,6 +325,7 @@ export class CameraController {
     this.flight.pausingAtStop = null;
     this.flight.focusedConfluence = null;
     this.flight.focusedExtraStop = null;
+    this.flight.focusedStopStage = null;
     this.flight.pauseRemainingSec = 0;
     this.flight.progress = THREE.MathUtils.clamp(progress01, 0.0, 1.0);
     this.flight.canResumeRiverFlight = this.flight.mode === "river" && this.flight.progress < 0.96;
@@ -346,6 +349,7 @@ export class CameraController {
       if (typeof conf.parentTotalKm === "number") {
         this.flight.pausingAtStop = null;
         this.flight.focusedExtraStop = null;
+        this.flight.focusedStopStage = null;
         this.flight.focusedConfluence = conf;
         this.onFlightStateChange(this.flight);
       }
@@ -364,6 +368,7 @@ export class CameraController {
     this.flight.progress = bestIdx / Math.max(1, samples.length - 1);
     this.flight.pausingAtStop = null;
     this.flight.focusedExtraStop = null;
+    this.flight.focusedStopStage = null;
     this.flight.focusedConfluence = conf;
     this.onFlightStateChange(this.flight);
   }
@@ -522,6 +527,19 @@ export class CameraController {
       };
     }
 
+    if (this.flight.focusedStopStage && !this.flight.playing) {
+      const fs = this.flight.focusedStopStage;
+      return {
+        km: typeof fs.riverKm === "number" ? fs.riverKm : s.km,
+        totalKm: samples[samples.length - 1].km,
+        eleM: typeof fs.elevationM === "number" ? fs.elevationM : s.eleM,
+        riverName,
+        stage: fs.stage,
+        activeStopId: fs.id || null,
+        activeStopName: fs.stage || null,
+      };
+    }
+
     let nearest = this.milestones[0];
     let bestD = Infinity;
     for (const m of this.milestones) {
@@ -553,6 +571,7 @@ export class CameraController {
     if (!bm?.isExtraStop) {
       this.flight.focusedExtraStop = null;
     }
+    this.flight.focusedStopStage = null;
     this.pauseRiverFlight();
     this.flight.canResumeRiverFlight = false;
     this.flight.pausingAtStop = null;
@@ -584,6 +603,7 @@ export class CameraController {
 
   flyToWorldPoint(worldPt, desiredDistM = 11000) {
     this.flight.focusedExtraStop = null;
+    this.flight.focusedStopStage = null;
     this.pauseRiverFlight();
     this.flight.canResumeRiverFlight = false;
     this.flight.pausingAtStop = null;

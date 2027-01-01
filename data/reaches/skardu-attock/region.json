@@ -27,10 +27,11 @@
   "fogNearM": 880000.0,
   "fogFarM": 1400000.0,
   "labelDistScale": 3.5,
+  "horizonCullDistM": 78000,
   "beaconScaleMax": 2.8,
-  "ribbonResampleStepM": 180.0,
-  "ribbonMaxClearM": 80.0,
-  "ribbonViewBiasMaxM": 95.0,
+  "ribbonResampleStepM": 42.0,
+  "ribbonMaxClearM": 25.0,
+  "ribbonViewBiasMaxM": 22.0,
   "flyDurationSec": 90.0,
   "flyStepKm": 1.0,
   "flyCamBackM": 7200.0,
@@ -106,17 +107,21 @@
         "joiningRiver": null,
         "riverKm": 242.1,
         "elevationM": 1104.2,
-        "lon": 74.4955,
-        "lat": 35.3532,
+        "lon": 74.60914,
+        "lat": 35.42547,
         "camOffsetKm": [
-          -19.41,
-          6.47,
-          -28.93
+          2.81,
+          2.8,
+          -32.69
         ],
         "callout": {
           "hi": "नंगा पर्वत (8,126 मी): नीचे बहती सिंधु (1,104 मी) से लगभग 7,022 मीटर ऊपर",
           "en": "Nanga Parbat (8,126 m): about 7,022 m above the Indus below (1,104 m)"
-        }
+        },
+        "tileLon": 74.605,
+        "tileLat": 35.41,
+        "tileHalfLon": 0.22,
+        "tileHalfLat": 0.195
       },
       {
         "id": "chilas",
@@ -180,18 +185,18 @@
         "order": 7,
         "name": "Tarbela Dam",
         "nameHi": "तरबेला बाँध",
-        "shortLabel": "Tarbela",
-        "shortLabelHi": "तरबेला",
+        "shortLabel": "Tarbela Dam",
+        "shortLabelHi": "तरबेला बाँध",
         "primaryRiver": "Indus",
         "joiningRiver": null,
-        "riverKm": 597.8,
+        "riverKm": 598.9,
         "elevationM": 467.0,
-        "lon": 72.7376,
-        "lat": 34.1083,
+        "lon": 72.6982,
+        "lat": 34.09,
         "camOffsetKm": [
-          -11.5,
-          11.8,
-          19.5
+          -7.8,
+          7.6,
+          12.8
         ]
       },
       {
@@ -258,6 +263,9 @@
       "id": "skardu",
       "label": "Skardu",
       "labelHi": "स्कर्दू",
+      "stageLabel": "Skardu",
+      "riverKm": 25.6,
+      "elevationM": 2188.0,
       "targetLon": 75.65531,
       "targetLat": 35.28713,
       "camOffsetKm": [
@@ -270,6 +278,9 @@
       "id": "gilgit_conf",
       "label": "Gilgit Conf.",
       "labelHi": "गिलगित संगम",
+      "stageLabel": "Gilgit Confluence",
+      "riverKm": 185.5,
+      "elevationM": 1250.3,
       "targetLon": 74.62433,
       "targetLat": 35.74167,
       "camOffsetKm": [
@@ -282,18 +293,24 @@
       "id": "nanga_parbat",
       "label": "Nanga Parbat",
       "labelHi": "नंगा पर्वत",
-      "targetLon": 74.4955,
-      "targetLat": 35.3532,
+      "stageLabel": "Nanga Parbat View",
+      "riverKm": 242.1,
+      "elevationM": 1104.2,
+      "targetLon": 74.60914,
+      "targetLat": 35.42547,
       "camOffsetKm": [
-        -19.41,
-        6.47,
-        -28.93
+        2.81,
+        2.8,
+        -32.69
       ]
     },
     {
       "id": "chilas",
       "label": "Chilas",
       "labelHi": "चिलास",
+      "stageLabel": "Chilas",
+      "riverKm": 276.8,
+      "elevationM": 1002.7,
       "targetLon": 74.09631,
       "targetLat": 35.4195,
       "camOffsetKm": [
@@ -306,6 +323,9 @@
       "id": "dasu",
       "label": "Dasu",
       "labelHi": "दासू",
+      "stageLabel": "Dasu",
+      "riverKm": 400.0,
+      "elevationM": 751.1,
       "targetLon": 73.22401,
       "targetLat": 35.26864,
       "camOffsetKm": [
@@ -318,6 +338,9 @@
       "id": "besham",
       "label": "Besham",
       "labelHi": "बेशाम",
+      "stageLabel": "Besham",
+      "riverKm": 460.5,
+      "elevationM": 574.2,
       "targetLon": 72.87903,
       "targetLat": 34.92925,
       "camOffsetKm": [
@@ -328,20 +351,26 @@
     },
     {
       "id": "tarbela",
-      "label": "Tarbela",
-      "labelHi": "तरबेला",
-      "targetLon": 72.7376,
-      "targetLat": 34.1083,
+      "label": "Tarbela Dam",
+      "labelHi": "तरबेला बाँध",
+      "stageLabel": "Tarbela Dam",
+      "riverKm": 598.9,
+      "elevationM": 467.0,
+      "targetLon": 72.6982,
+      "targetLat": 34.09,
       "camOffsetKm": [
-        -11.5,
-        11.8,
-        19.5
+        -7.8,
+        7.6,
+        12.8
       ]
     },
     {
       "id": "kabul_conf",
       "label": "Kabul Conf.",
       "labelHi": "काबुल संगम",
+      "stageLabel": "Kabul Confluence",
+      "riverKm": 657.5,
+      "elevationM": 268.5,
       "targetLon": 72.23336,
       "targetLat": 33.91659,
       "camOffsetKm": [
@@ -354,6 +383,9 @@
       "id": "attock",
       "label": "Attock",
       "labelHi": "अटक",
+      "stageLabel": "Attock",
+      "riverKm": 675.1,
+      "elevationM": 261.0,
       "targetLon": 72.29703,
       "targetLat": 33.76633,
       "camOffsetKm": [
@@ -450,10 +482,10 @@
         "centerLon": 75.65531,
         "centerLat": 35.28713,
         "uvBounds": [
-          0.906811,
-          0.532422,
+          0.906738,
+          0.532552,
           1.0,
-          0.63401
+          0.634115
         ]
       },
       {
@@ -464,10 +496,10 @@
         "centerLon": 74.62433,
         "centerLat": 35.74167,
         "uvBounds": [
-          0.67513,
-          0.676721,
-          0.774007,
-          0.778308
+          0.675049,
+          0.676758,
+          0.773926,
+          0.77832
         ]
       },
       {
@@ -475,13 +507,13 @@
         "name": "Nanga Parbat View",
         "file": "detail_tiles/nanga_parbat_s2_2016.jpg",
         "file2016": "detail_tiles/nanga_parbat_s2_2016.jpg",
-        "centerLon": 74.4955,
-        "centerLat": 35.3532,
+        "centerLon": 74.605,
+        "centerLat": 35.41,
         "uvBounds": [
-          0.64618,
-          0.553397,
-          0.745056,
-          0.654984
+          0.670898,
+          0.560221,
+          0.769775,
+          0.684245
         ]
       },
       {
@@ -492,10 +524,10 @@
         "centerLon": 74.09631,
         "centerLat": 35.4195,
         "uvBounds": [
-          0.556474,
-          0.574444,
-          0.655351,
-          0.676032
+          0.556396,
+          0.574544,
+          0.655273,
+          0.676107
         ]
       },
       {
@@ -506,10 +538,10 @@
         "centerLon": 73.22401,
         "centerLat": 35.26864,
         "uvBounds": [
-          0.360452,
-          0.526552,
-          0.459328,
-          0.62814
+          0.360352,
+          0.526693,
+          0.459229,
+          0.628255
         ]
       },
       {
@@ -520,10 +552,10 @@
         "centerLon": 72.87903,
         "centerLat": 34.92925,
         "uvBounds": [
-          0.282928,
-          0.41881,
-          0.381804,
-          0.520397
+          0.282959,
+          0.418945,
+          0.381836,
+          0.520508
         ]
       },
       {
@@ -531,13 +563,13 @@
         "name": "Tarbela Dam",
         "file": "detail_tiles/tarbela_s2_2016.jpg",
         "file2016": "detail_tiles/tarbela_s2_2016.jpg",
-        "centerLon": 72.7376,
-        "centerLat": 34.1083,
+        "centerLon": 72.6982,
+        "centerLat": 34.09,
         "uvBounds": [
-          0.251146,
-          0.15819,
-          0.350022,
-          0.259778
+          0.242188,
+          0.152344,
+          0.341064,
+          0.253906
         ]
       },
       {
@@ -548,10 +580,10 @@
         "centerLon": 72.23336,
         "centerLat": 33.91659,
         "uvBounds": [
-          0.137834,
-          0.09733,
-          0.23671,
-          0.198917
+          0.137939,
+          0.097331,
+          0.236816,
+          0.198893
         ]
       },
       {
@@ -562,10 +594,10 @@
         "centerLon": 72.29703,
         "centerLat": 33.76633,
         "uvBounds": [
-          0.152142,
-          0.049629,
-          0.251018,
-          0.151216
+          0.1521,
+          0.049479,
+          0.250977,
+          0.151367
         ]
       },
       {
@@ -576,10 +608,10 @@
         "centerLon": 74.31404,
         "centerLat": 35.92081,
         "uvBounds": [
-          0.605402,
-          0.73359,
-          0.704279,
-          0.835178
+          0.605469,
+          0.733724,
+          0.704346,
+          0.835286
         ]
       },
       {
@@ -590,10 +622,10 @@
         "centerLon": 74.65934,
         "centerLat": 36.32706,
         "uvBounds": [
-          0.682998,
-          0.862559,
-          0.781874,
-          0.964146
+          0.683105,
+          0.86263,
+          0.781982,
+          0.964193
         ]
       }
     ]

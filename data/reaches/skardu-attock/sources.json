@@ -1,7 +1,7 @@
 {
   "reachId": "skardu-attock",
-  "terrainAdjustmentNote": "Riverbeds slightly adjusted (capped at 25 m) so rivers flow smoothly downhill at true 1x mountain relief; Tarbela reservoir surface is flattened to its Copernicus DEM water elevation.",
-  "knownDataNote": "Original OpenStreetMap river paths are stored unchanged alongside valley-snapped display lines (up to 150 m lateral search in the original Copernicus 30 m DEM). Tarbela Lake uses the OpenStreetMap reservoir polygon (relation/1204940) with island cutouts, and Tarbela Dam uses OpenStreetMap dam embankment geometries. At Nanga Parbat (8,126 m OSM surveyed), the Indus below sits at 1,104 m (original Copernicus DEM), a relief of about 7,022 m. Upper courses of Shigar, Hunza, Kabul extend beyond this map's bounding box and are labeled 'shown on this map'.",
+  "terrainAdjustmentNote": "Riverbeds slightly adjusted (capped at 25 m) so rivers flow smoothly downhill at true 1x mountain relief; Tarbela and Attabad lake surfaces are flattened to their Copernicus DEM water elevations.",
+  "knownDataNote": "Original OpenStreetMap river paths are stored unchanged alongside valley-snapped display lines (up to 150 m lateral search in the original Copernicus 30 m DEM). Tarbela Lake (relation/1204940) and Attabad Lake on the Hunza River (way/60065056) use OpenStreetMap water polygons, and Tarbela Dam uses OpenStreetMap dam embankment geometries (way/218764755). At Nanga Parbat (8,126 m OSM surveyed), the Indus below sits at 1,104 m (original Copernicus DEM), a relief of about 7,022 m. Upper courses of Shigar, Hunza, Kabul extend beyond this map's bounding box and are labeled 'shown on this map'.",
   "sources": [
     {
       "category": "3D Elevation (DEM)",

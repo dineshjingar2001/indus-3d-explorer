@@ -398,13 +398,20 @@ class IndusExplorerApp {
         } else {
           this.camCtrl.flight.focusedConfluence = null;
           this.camCtrl.flight.focusedExtraStop = null;
+          this.camCtrl.flight.focusedStopStage = bm.stageLabel
+            ? { id: bm.id, stage: bm.stageLabel, riverKm: bm.riverKm, elevationM: bm.elevationM }
+            : null;
           const samples = this.camCtrl.flight.samples;
           const totalKm = samples.length ? samples[samples.length - 1].km : 0;
-          const ms = (this.camCtrl.milestones || []).find(
-            (m) => m.label.toLowerCase() === bm.label.toLowerCase()
-          );
-          if (ms && totalKm > 0) {
-            this.camCtrl.flight.progress = Math.max(0, Math.min(1, ms.km / totalKm));
+          if (typeof bm.riverKm === "number" && totalKm > 0) {
+            this.camCtrl.flight.progress = Math.max(0, Math.min(1, bm.riverKm / totalKm));
+          } else {
+            const ms = (this.camCtrl.milestones || []).find(
+              (m) => m.label.toLowerCase() === bm.label.toLowerCase() || (m.shortLabel && m.shortLabel.toLowerCase() === bm.label.toLowerCase())
+            );
+            if (ms && totalKm > 0) {
+              this.camCtrl.flight.progress = Math.max(0, Math.min(1, ms.km / totalKm));
+            }
           }
           this._updateFlightReadout();
           this.camCtrl.drawElevationProfile(document.getElementById("profile-canvas"));
@@ -793,13 +800,14 @@ class IndusExplorerApp {
 
   _findConfluenceById(idOrSlug) {
     if (!idOrSlug || !this.reachData?.rivers) return null;
-    const clean = String(idOrSlug).replace(/^conf[-_]/, "").toLowerCase();
+    const raw = String(idOrSlug).toLowerCase();
+    const clean = raw.replace(/^conf[-_]/, "");
     const list = this.reachData.rivers.confluences || (this.reachData.rivers.confluence ? [this.reachData.rivers.confluence] : []);
     return (
       list.find(
         (c) =>
-          (c.id && c.id.replace(/^conf[-_]/, "").toLowerCase() === clean) ||
-          (c.name && c.name.toLowerCase().includes(clean))
+          (c.id && (c.id.toLowerCase() === raw || c.id.replace(/^conf[-_]/, "").toLowerCase() === clean)) ||
+          (raw.includes("confluence") && c.name && c.name.toLowerCase() === raw)
       ) || null
     );
   }
@@ -817,6 +825,15 @@ class IndusExplorerApp {
     if (conf && (typeof conf.riverKm === "number" || typeof conf.parentTotalKm === "number")) {
       this.camCtrl.syncSliderToConfluence(conf);
     } else {
+      const tStop = (this.reachData?.region?.tour?.stops || []).find((s) => s.id === lm.id);
+      if (tStop) {
+        const samples = this.camCtrl.flight.samples;
+        const totalKm = samples.length ? samples[samples.length - 1].km : 0;
+        if (totalKm > 0) this.camCtrl.flight.progress = Math.max(0, Math.min(1, tStop.riverKm / totalKm));
+        this.camCtrl.flight.focusedConfluence = null;
+        this.camCtrl.flight.focusedExtraStop = null;
+        this.camCtrl.flight.focusedStopStage = { id: tStop.id, stage: tStop.name, riverKm: tStop.riverKm, elevationM: tStop.elevationM };
+      }
       this._updateFlightReadout();
       this.camCtrl.drawElevationProfile(document.getElementById("profile-canvas"));
     }

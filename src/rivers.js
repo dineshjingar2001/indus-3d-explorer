@@ -153,6 +153,7 @@ export class RiverSystem {
           ele: a.ele * 0.75 + b.ele * 0.25,
           km: a.km * 0.75 + b.km * 0.25,
           inLake: (a.inLake || 0) * 0.75 + (b.inLake || 0) * 0.25,
+          wScale: (a.wScale ?? 1) * 0.75 + (b.wScale ?? 1) * 0.25,
         });
         next.push({
           x: a.x * 0.25 + b.x * 0.75,
@@ -160,6 +161,7 @@ export class RiverSystem {
           ele: a.ele * 0.25 + b.ele * 0.75,
           km: a.km * 0.25 + b.km * 0.75,
           inLake: (a.inLake || 0) * 0.25 + (b.inLake || 0) * 0.75,
+          wScale: (a.wScale ?? 1) * 0.25 + (b.wScale ?? 1) * 0.75,
         });
       }
       next.push(pts[pts.length - 1]);
@@ -184,6 +186,7 @@ export class RiverSystem {
           ele: a.ele + (b.ele - a.ele) * t,
           km: a.km + (b.km - a.km) * t,
           inLake: (a.inLake || 0) + ((b.inLake || 0) - (a.inLake || 0)) * t,
+          wScale: (a.wScale ?? 1) + ((b.wScale ?? 1) - (a.wScale ?? 1)) * t,
         });
         d += step;
       }
@@ -216,11 +219,12 @@ export class RiverSystem {
 
       const col = new THREE.Color(river.color);
       // ~40% narrower than previous (2.2 -> 1.26) for crisp valley fit and refined visual weight
-      const halfWidth = river.widthMeters * 1.26;
+      const baseHalfWidth = river.widthMeters * 1.26;
+      const useSub5 = Boolean(river.subdivideCrossSection);
 
       const rawWorld = pts.map((p) => {
         const { x, z } = this.projector.lonLatToXZ(p[0], p[1]);
-        return { x, z, ele: p[2], km: p[3], inLake: p[5] || 0 };
+        return { x, z, ele: p[2], km: p[3], inLake: p[5] || 0, wScale: p[6] !== undefined ? p[6] : 1.0 };
       });
       const smoothPts = this._smoothCenterline(rawWorld);
       const n = smoothPts.length;
@@ -304,12 +308,14 @@ export class RiverSystem {
         const crossSign = txIn * tzOut - tzIn * txOut; // >0 right turn, <0 left turn
 
         // Estimate local curvature radius to clamp inner ribbon half-width and prevent bowties
+        const halfWidth = baseHalfWidth * (curr.wScale ?? 1.0);
         const segScale = Math.max(40.0, Math.min(lenIn || 70.0, lenOut || 70.0));
         const localRadius = turnAngle > 0.06 ? segScale / (2.0 * Math.sin(turnAngle * 0.5)) : 1e6;
         const innerCap = Math.min(halfWidth, Math.max(halfWidth * 0.35, localRadius * 0.58));
 
         const leftW = crossSign < 0 ? innerCap : halfWidth;
         const rightW = crossSign > 0 ? innerCap : halfWidth;
+        const ovW = baseHalfWidth * Math.max(0.58, curr.wScale ?? 1.0);
 
         if (turnAngle > 0.22 && i > 0 && i < n - 1) {
           // Insert smooth rounded arc-bevel frames rotating the normal gradually across the bend
@@ -333,6 +339,7 @@ export class RiverSystem {
               pz: tx,
               leftW,
               rightW,
+              ovW,
             });
           }
         } else {
@@ -351,6 +358,7 @@ export class RiverSystem {
             pz: tx,
             leftW,
             rightW,
+            ovW,
           });
         }
       }
@@ -395,32 +403,56 @@ export class RiverSystem {
         // Smoothly dissolve thin river line inside flat reservoirs so lakes read as flat water
         const lakeFade = 1.0 - THREE.MathUtils.smoothstep(f.inLake || 0, 0.08, 0.72);
         const frameAlpha = opacityScale * lakeFade;
+        const ovS = f.ovW || f.leftW;
 
-        // Push 3 vertices per frame: left (u=0), center (u=0.5), right (u=1)
-        allPositions.push(lx, leftY, lz, f.x, f.y, f.z, rx, rightY, rz);
-        allSideOffsets.push(
-          -f.px * f.leftW, 0.0, -f.pz * f.leftW,
-          0.0, 0.0, 0.0,
-          f.px * f.rightW, 0.0, f.pz * f.rightW
-        );
-        allUvs.push(0.0, f.km, 0.5, f.km, 1.0, f.km);
-        allColors.push(
-          col.r, col.g, col.b, frameAlpha,
-          col.r, col.g, col.b, frameAlpha,
-          col.r, col.g, col.b, frameAlpha
-        );
+        if (useSub5) {
+          const lmx = f.x - f.px * f.leftW * 0.5;
+          const lmz = f.z - f.pz * f.leftW * 0.5;
+          const rmx = f.x + f.px * f.rightW * 0.5;
+          const rmz = f.z + f.pz * f.rightW * 0.5;
+          const yLM = Math.max(f.y, this.terrain.sampleMeshHeight(lmx, lmz, true) + 5.5, ylCore + 5.5);
+          const yRM = Math.max(f.y, this.terrain.sampleMeshHeight(rmx, rmz, true) + 5.5, yrCore + 5.5);
+          const yL5 = Math.max(yLM, ylEdge + 4.8);
+          const yR5 = Math.max(yRM, yrEdge + 4.8);
+          allPositions.push(lx, yL5, lz, lmx, yLM, lmz, f.x, f.y, f.z, rmx, yRM, rmz, rx, yR5, rz);
+          allSideOffsets.push(
+            -f.px * ovS, 0.0, -f.pz * ovS,
+            -f.px * ovS * 0.5, 0.0, -f.pz * ovS * 0.5,
+            0.0, 0.0, 0.0,
+            f.px * ovS * 0.5, 0.0, f.pz * ovS * 0.5,
+            f.px * ovS, 0.0, f.pz * ovS
+          );
+          allUvs.push(0.0, f.km, 0.25, f.km, 0.5, f.km, 0.75, f.km, 1.0, f.km);
+          for (let k = 0; k < 5; k++) {
+            allColors.push(col.r, col.g, col.b, frameAlpha);
+          }
+        } else {
+          // Push 3 vertices per frame: left (u=0), center (u=0.5), right (u=1)
+          allPositions.push(lx, leftY, lz, f.x, f.y, f.z, rx, rightY, rz);
+          allSideOffsets.push(
+            -f.px * f.leftW, 0.0, -f.pz * f.leftW,
+            0.0, 0.0, 0.0,
+            f.px * f.rightW, 0.0, f.pz * f.rightW
+          );
+          allUvs.push(0.0, f.km, 0.5, f.km, 1.0, f.km);
+          allColors.push(
+            col.r, col.g, col.b, frameAlpha,
+            col.r, col.g, col.b, frameAlpha,
+            col.r, col.g, col.b, frameAlpha
+          );
+        }
       }
       this.ribbonAuditCenters[river.id] = auditFrames;
 
+      const strideV = useSub5 ? 5 : 3;
       for (let i = 0; i < fn - 1; i++) {
-        const b0 = vertexOffset + i * 3;
-        const b1 = vertexOffset + (i + 1) * 3;
-        // Left strip: (L0, L1, C0) & (C0, L1, C1)
-        allIndices.push(b0, b1, b0 + 1, b0 + 1, b1, b1 + 1);
-        // Right strip: (C0, C1, R0) & (R0, C1, R1)
-        allIndices.push(b0 + 1, b1 + 1, b0 + 2, b0 + 2, b1 + 1, b1 + 2);
+        const b0 = vertexOffset + i * strideV;
+        const b1 = vertexOffset + (i + 1) * strideV;
+        for (let s = 0; s < strideV - 1; s++) {
+          allIndices.push(b0 + s, b1 + s, b0 + s + 1, b0 + s + 1, b1 + s, b1 + s + 1);
+        }
       }
-      vertexOffset += fn * 3;
+      vertexOffset += fn * strideV;
     }
 
     if (!allPositions.length) return null;
@@ -1068,10 +1100,58 @@ export class RiverSystem {
 
     const deckMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide });
     const wallMat = new THREE.MeshBasicMaterial({ color: 0x334155, side: THREE.DoubleSide });
+    const greyTopMat = new THREE.MeshBasicMaterial({ color: 0xbac4d0, side: THREE.DoubleSide });
+    const greySideMat = new THREE.MeshBasicMaterial({ color: 0x738091, side: THREE.DoubleSide });
+
+    const vScale = this.terrain.verticalScale || 1.0;
 
     for (const st of structs) {
       const pts = st.points;
       if (!pts || pts.length < 2) continue;
+
+      if (st.solidWall && pts.length >= 4) {
+        const shape = new THREE.Shape();
+        const ringXZ = [];
+        for (let i = 0; i < pts.length; i++) {
+          const { x, z } = this.projector.lonLatToXZ(pts[i][0], pts[i][1]);
+          ringXZ.push({ x, z });
+          if (i === 0) shape.moveTo(x, -z);
+          else shape.lineTo(x, -z);
+        }
+        shape.closePath();
+
+        const yCrest = (st.crestElevationM || 476.0) * vScale;
+        const topGeom = new THREE.ShapeGeometry(shape, 1);
+        topGeom.rotateX(-Math.PI / 2);
+        topGeom.translate(0, yCrest, 0);
+        topGeom.computeBoundingSphere();
+        const topMesh = new THREE.Mesh(topGeom, greyTopMat);
+        topMesh.renderOrder = 5;
+        this.group.add(topMesh);
+
+        const wPos = [];
+        const wIdx = [];
+        for (let i = 0; i < ringXZ.length; i++) {
+          const c = ringXZ[i];
+          const gY = this.terrain.sampleMeshHeight(c.x, c.z, true);
+          const yTop = Math.max(yCrest, gY + 6.0);
+          const yBot = Math.min(gY - 12.0, yCrest - 35.0);
+          wPos.push(c.x, yTop, c.z, c.x, yBot, c.z);
+          if (i < ringXZ.length - 1) {
+            const b0 = i * 2;
+            const b1 = (i + 1) * 2;
+            wIdx.push(b0, b1, b0 + 1, b0 + 1, b1, b1 + 1);
+          }
+        }
+        const sideGeom = new THREE.BufferGeometry();
+        sideGeom.setAttribute("position", new THREE.Float32BufferAttribute(wPos, 3));
+        sideGeom.setIndex(wIdx);
+        sideGeom.computeBoundingSphere();
+        const sideMesh = new THREE.Mesh(sideGeom, greySideMat);
+        sideMesh.renderOrder = 4;
+        this.group.add(sideMesh);
+        continue;
+      }
       const halfW = st.halfWidthM || 16.0;
       const heightM = st.heightM || 18.0;
 
@@ -1285,10 +1365,11 @@ export class RiverSystem {
           vec3 toCam = cameraPosition - worldPos.xyz;
           float camDist = length(toCam);
 
-          // Smoothly widen ALL rivers when zoomed out to overview so main river and tributaries stay bold & readable,
-          // while keeping exact crisp valley width up close (< 30 km)
+          // Smoothly widen ALL rivers at medium/overview distances so main river and tributaries stay anti-aliased & readable,
+          // while keeping exact crisp valley-floor width up close (< 10 km)
           float ovExpand =
-            smoothstep(28000.0, 220000.0, camDist) * 2.25 +
+            smoothstep(10000.0, 32000.0, camDist) * 0.42 +
+            smoothstep(28000.0, 220000.0, camDist) * 1.90 +
             smoothstep(220000.0, 620000.0, camDist) * 1.15;
           worldPos.xz += aSideOffset.xz * ovExpand;
 
